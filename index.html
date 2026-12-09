@@ -4,1015 +4,1257 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0d0d0d" id="metaTheme">
-<meta name="description" content="CustomTPA — modern teleport requests plugin for Paper, Spigot, Folia. 70 languages, GUI, Vault economy.">
-<title>CustomTPA — Modern Teleport Requests</title>
+<meta name="author" content="MrKronick">
+<meta name="description" content="CustomTPA wiki: documentation for the teleport request plugin for Paper, Purpur, Folia, Spigot and Bukkit. Created by MrKronick.">
+<meta property="og:title" content="CustomTPA Wiki — Modern Teleport Requests">
+<meta property="og:description" content="Commands, permissions, configuration, languages and releases of CustomTPA. A plugin by MrKronick.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ibb.co/0RpM2yYS/all-platforms.png">
+<title>CustomTPA Wiki — Modern Teleport Requests</title>
 <link rel="icon" href="https://i.ibb.co/JR9kvR91/Custom-TPA-2-1.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CustomTPA","applicationCategory":"GameApplication","operatingSystem":"Minecraft server (Paper, Purpur, Folia, Spigot, Bukkit)","license":"https://www.gnu.org/licenses/gpl-3.0.html","codeRepository":"https://github.com/MrKronick/CustomTPA","author":{"@type":"Person","name":"MrKronick","url":"https://github.com/MrKronick"}}
+</script>
 <style>
-/* ===== THEMES ===== */
 html[data-theme="dark"]{
-    --bg:#0d0d0d; --bg-alt:#111; --card:#1a1a1a; --card-hover:#222;
-    --text:#cccccc; --text-bright:#fff; --gray:#888;
-    --border:#333; --border-subtle:#2a2a2a;
-    --code-bg:#2a2a2a; --pre-bg:#0a0a0a;
-    --hover-row:rgba(255,170,0,.05);
-    --header-gradient:linear-gradient(135deg,#1a1a2e,#16213e,#1a1a2e);
-    --shadow:rgba(0,0,0,.4);
-    --toggle-bg:rgba(255,255,255,.05);
-    --toggle-border:rgba(255,255,255,.1);
-    --toggle-hover:rgba(255,255,255,.12);
-    --loader-bg:#0d0d0d;
+    --bg:#0b0b12; --bg-alt:#12121c; --card:#171724; --card-hover:#1f1f30;
+    --text:#cfcfe0; --text-bright:#ffffff; --gray:#8d8da6;
+    --border:#2e2e45; --border-subtle:#242436;
+    --code-bg:#262638; --pre-bg:#0a0a12;
+    --hover-row:rgba(255,170,0,.07);
+    --glass:rgba(23,23,36,.72);
+    --shadow:rgba(0,0,0,.5);
+    --toggle-bg:rgba(255,255,255,.06); --toggle-border:rgba(255,255,255,.12); --toggle-hover:rgba(255,255,255,.14);
+    --blob-a:rgba(255,170,0,.20); --blob-b:rgba(179,102,255,.24); --blob-c:rgba(56,225,255,.14);
+    --loader-bg:#0b0b12;
 }
 html[data-theme="light"]{
-    --bg:#f4f4f8; --bg-alt:#fff; --card:#fff; --card-hover:#f9f9fc;
-    --text:#444455; --text-bright:#1a1a1a; --gray:#666677;
-    --border:#e0e0e8; --border-subtle:#eeeef4;
-    --code-bg:#eeeef4; --pre-bg:#f8f8fc;
-    --hover-row:rgba(255,170,0,.08);
-    --header-gradient:linear-gradient(135deg,#e8e8f4,#d8d8ec,#e8e8f4);
-    --shadow:rgba(0,0,0,.1);
-    --toggle-bg:rgba(255,255,255,.85);
-    --toggle-border:rgba(0,0,0,.1);
-    --toggle-hover:rgba(0,0,0,.06);
-    --loader-bg:#f4f4f8;
+    --bg:#f3f3fa; --bg-alt:#ffffff; --card:#ffffff; --card-hover:#f8f8fe;
+    --text:#43435a; --text-bright:#15151f; --gray:#6a6a80;
+    --border:#dcdcea; --border-subtle:#ececf5;
+    --code-bg:#ececf6; --pre-bg:#f6f6fc;
+    --hover-row:rgba(255,170,0,.10);
+    --glass:rgba(255,255,255,.78);
+    --shadow:rgba(40,40,80,.14);
+    --toggle-bg:rgba(255,255,255,.9); --toggle-border:rgba(0,0,0,.1); --toggle-hover:rgba(0,0,0,.06);
+    --blob-a:rgba(255,170,0,.22); --blob-b:rgba(179,102,255,.22); --blob-c:rgba(56,225,255,.2);
+    --loader-bg:#f3f3fa;
 }
 :root{
-    --gold:#ffaa00; --purple:#b366ff;
+    --gold:#ffaa00; --purple:#b366ff; --pink:#ff5fa2; --cyan:#38e1ff;
     --green:#55ff55; --red:#ff5555; --yellow:#ffff55;
+    --code-text:#ffd24d;
     --transition:.3s cubic-bezier(.4,0,.2,1);
+    --topbar:64px; --sidebar:290px;
 }
+html[data-theme="light"]{--code-text:#a35f00;--green:#16a34a}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--topbar) + 16px)}
 body{
     background:var(--bg); color:var(--text);
     font-family:'Segoe UI',system-ui,-apple-system,'Noto Sans',sans-serif;
-    line-height:1.6; overflow-x:hidden; min-height:100vh;
+    line-height:1.65; overflow-x:hidden; min-height:100vh;
     transition:background var(--transition),color var(--transition);
     -webkit-font-smoothing:antialiased;
 }
-a{color:var(--gold);text-decoration:none;transition:.3s}
+a{color:var(--gold);text-decoration:none;transition:color .2s}
 a:hover{color:var(--purple);text-decoration:underline}
+button{font-family:inherit}
+img{max-width:100%}
 
-/* ===== LOADER ===== */
+.bg-blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-blobs span{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+.bg-blobs span:nth-child(1){width:520px;height:520px;background:var(--blob-a);top:-160px;left:-120px;animation:drift 18s ease-in-out infinite}
+.bg-blobs span:nth-child(2){width:600px;height:600px;background:var(--blob-b);bottom:-220px;right:-160px;animation:drift 22s ease-in-out infinite reverse}
+.bg-blobs span:nth-child(3){width:420px;height:420px;background:var(--blob-c);top:40%;left:45%;animation:drift 26s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+
 #page-loader{
-    position:fixed; inset:0; z-index:9999;
-    background:var(--loader-bg);
+    position:fixed; inset:0; z-index:9999; background:var(--loader-bg);
     display:flex; flex-direction:column; align-items:center; justify-content:center;
-    transition:opacity .6s ease, visibility .6s ease;
-    opacity:1; visibility:visible;
+    transition:opacity .6s ease,visibility .6s ease; opacity:1; visibility:visible;
 }
-#page-loader.hidden{
-    opacity:0; visibility:hidden;
-    pointer-events:none;
-}
+#page-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{margin-bottom:20px;max-width:140px;width:100%;animation:float 3s ease-in-out infinite}
 .loader-spinner{
-    width:64px; height:64px;
-    border:4px solid var(--border-subtle);
-    border-top-color:var(--gold);
-    border-right-color:var(--purple);
-    border-radius:50%;
-    animation:spin 1s linear infinite;
+    width:64px;height:64px;border:4px solid var(--border-subtle);
+    border-top-color:var(--gold);border-right-color:var(--purple);border-bottom-color:var(--pink);
+    border-radius:50%;animation:spin 1s linear infinite;
 }
+.loader-text{margin-top:18px;color:var(--gray);letter-spacing:.5px;animation:pulse 2s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.loader-logo{
-    margin-bottom:20px;
-    max-width:140px; width:100%;
-    animation:float 3s ease-in-out infinite;
-}
-.loader-text{
-    margin-top:18px;
-    font-size:clamp(.9em,2vw,1.1em);
-    color:var(--gray);
-    letter-spacing:.5px;
-    animation:pulse 2s ease-in-out infinite;
-}
-
-/* ===== KEYFRAMES ===== */
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.05);opacity:1}}
-@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
 @keyframes gradientMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes rotateGlow{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes rotateGlow{to{transform:rotate(360deg)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes subtleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
 @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-        transition-duration:.01ms!important;
-    }
-    .loader-spinner{animation:none;border-top-color:var(--gold)}
-    #page-loader{transition:none}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
-.fade-in{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
-.fade-in.visible{opacity:1;transform:translateY(0)}
-.delay-1{transition-delay:.15s}.delay-2{transition-delay:.3s}.delay-3{transition-delay:.45s}
-
-.container{max-width:960px;margin:0 auto;padding:clamp(15px,3vw,20px)}
-
-/* ===== HEADER ===== */
-header{
-    text-align:center;
-    padding:clamp(60px,10vw,80px) clamp(15px,3vw,20px) clamp(30px,6vw,50px);
-    background:var(--header-gradient);
-    background-size:300% 300%;
-    animation:shimmer 8s ease infinite;
-    position:relative; overflow:hidden;
-    border-bottom:2px solid var(--purple);
-    transition:background var(--transition);
+.topbar{
+    position:sticky; top:0; z-index:100; height:var(--topbar);
+    display:flex; align-items:center; gap:14px; padding:0 clamp(12px,2.5vw,24px);
+    background:var(--glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
 }
-header::before{
-    content:''; position:absolute; width:400px; height:400px;
-    background:radial-gradient(circle,rgba(255,170,0,.08),transparent);
-    top:-150px; left:-150px; animation:float 8s infinite; pointer-events:none;
+.topbar::after{
+    content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+    background:linear-gradient(90deg,var(--gold),var(--pink),var(--purple),var(--cyan),var(--gold));
+    background-size:300% 100%; animation:gradientMove 8s linear infinite;
 }
-header::after{
-    content:''; position:absolute; width:300px; height:300px;
-    background:radial-gradient(circle,rgba(179,102,255,.08),transparent);
-    bottom:-100px; right:-100px; animation:float 8s infinite reverse; pointer-events:none;
+.menu-btn{display:none}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text-bright);text-decoration:none!important;flex-shrink:0}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand-name{
+    font-weight:800;font-size:1.2em;
+    background:linear-gradient(135deg,var(--gold),var(--pink),var(--purple));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 }
-.header-controls{
-    position:absolute; top:clamp(10px,2vw,20px); right:clamp(10px,2vw,20px);
-    display:flex; gap:8px; z-index:10;
-}
-.ctrl-btn{
+.brand-by{font-size:.72em;color:var(--gray);display:block;line-height:1;margin-top:2px;-webkit-text-fill-color:var(--gray)}
+.brand-by b{color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.search{position:relative;flex:1;max-width:460px;margin-left:auto}
+.search input{
+    width:100%; padding:9px 38px 9px 36px; border-radius:30px;
     background:var(--toggle-bg); border:1px solid var(--toggle-border);
-    color:var(--text); padding:8px 14px; border-radius:30px; cursor:pointer;
-    font-family:inherit; font-size:clamp(.8em,1.5vw,.95em); font-weight:600;
-    display:inline-flex; align-items:center; gap:6px;
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    transition:all .3s ease; white-space:nowrap; min-height:42px;
+    color:var(--text-bright); font-size:.92em; outline:none; transition:border-color .2s,box-shadow .2s;
+}
+.search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(179,102,255,.2)}
+.search .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none}
+.search kbd{
+    position:absolute;right:11px;top:50%;transform:translateY(-50%);
+    font-size:.7em;color:var(--gray);border:1px solid var(--border);border-radius:5px;padding:1px 6px;pointer-events:none
+}
+.search-results{
+    position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:200;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    box-shadow:0 20px 50px var(--shadow); max-height:70vh; overflow-y:auto; display:none;
+}
+.search-results.open{display:block}
+.search-results a{display:block;padding:10px 14px;border-bottom:1px solid var(--border-subtle);color:var(--text);text-decoration:none}
+.search-results a:last-child{border-bottom:none}
+.search-results a:hover,.search-results a.active{background:var(--hover-row)}
+.search-results .r-title{color:var(--text-bright);font-weight:700;font-size:.95em}
+.search-results .r-group{color:var(--purple);font-size:.72em;text-transform:uppercase;letter-spacing:.5px;margin-left:8px}
+.search-results .r-snip{display:block;color:var(--gray);font-size:.82em;margin-top:2px}
+.search-results mark{background:rgba(255,170,0,.3);color:var(--text-bright);border-radius:3px;padding:0 2px}
+.search-empty{padding:16px;color:var(--gray);text-align:center}
+.ctrl-btn{
+    background:var(--toggle-bg);border:1px solid var(--toggle-border);color:var(--text);
+    padding:8px 14px;border-radius:30px;cursor:pointer;font-size:.9em;font-weight:600;
+    display:inline-flex;align-items:center;gap:6px;transition:all .25s ease;white-space:nowrap;min-height:40px;
     -webkit-tap-highlight-color:transparent;
 }
 .ctrl-btn:hover{background:var(--toggle-hover);transform:translateY(-2px)}
-.ctrl-btn:active{transform:translateY(0)}
-.ctrl-btn:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
-.theme-toggle{font-size:1.15em;padding:8px 12px;min-width:48px;justify-content:center}
-header h1{
-    font-size:clamp(2em,8vw,3.2em); margin-bottom:10px;
-    position:relative; z-index:1; word-break:break-word;
-    background:linear-gradient(135deg,var(--gold),var(--purple),var(--gold));
-    background-size:300% 300%;
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    background-clip:text;
-    animation:gradientMove 4s ease-in-out infinite;
-}
-header .subtitle{
-    color:var(--gray); font-size:clamp(1em,3vw,1.25em);
-    position:relative; z-index:1; max-width:700px; margin:0 auto;
-}
-.version-badge{
-    display:inline-block;
-    background:linear-gradient(135deg,var(--purple),#7a2e8a);
-    color:#fff; padding:6px 20px; border-radius:30px;
-    font-size:clamp(.8em,2vw,1em); margin-top:12px;
-    position:relative; z-index:1;
-    animation:pulse 2s infinite;
-    box-shadow:0 0 30px rgba(179,102,255,.2);
-}
-.badges{
-    margin-top:20px; position:relative; z-index:1;
-    display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
-}
-.badges img{max-width:100%;height:auto;transition:.3s}
-.badges img:hover{transform:scale(1.05)}
+.ctrl-btn:focus-visible,.nav-link:focus-visible,.btn:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 
-/* ===== SECTIONS ===== */
-section{margin:clamp(30px,6vw,50px) 0}
-h2{
-    color:var(--gold); border-bottom:2px solid var(--purple);
-    padding-bottom:8px; margin-bottom:25px;
-    font-size:clamp(1.4em,4vw,1.8em);
-    transition:color var(--transition);
+.layout{
+    position:relative;z-index:1;display:grid;
+    grid-template-columns:var(--sidebar) minmax(0,1fr) 230px;
+    max-width:1560px;margin:0 auto;
 }
+.sidebar{
+    position:sticky;top:var(--topbar);height:calc(100vh - var(--topbar));overflow-y:auto;
+    padding:22px 14px 30px 20px;border-right:1px solid var(--border-subtle);
+}
+.nav-group{margin-bottom:20px}
+.nav-title{font-size:.72em;text-transform:uppercase;letter-spacing:1.2px;color:var(--gray);font-weight:700;padding:0 12px 6px}
+.nav-link{
+    display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;
+    color:var(--text);text-decoration:none!important;font-size:.95em;
+    border-left:3px solid transparent;transition:all .2s ease;
+}
+.nav-link:hover{background:var(--hover-row);color:var(--text-bright)}
+.nav-link.active{
+    color:var(--text-bright);font-weight:700;border-left-color:var(--gold);
+    background:linear-gradient(90deg,rgba(255,170,0,.18),rgba(179,102,255,.12),transparent);
+}
+.nav-link .n-ico{width:22px;text-align:center;flex-shrink:0}
+.nav-link .n-badge{margin-left:auto;font-size:.62em;font-weight:800;padding:2px 7px;border-radius:20px;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff}
+.sidebar-author{
+    margin-top:10px;padding:14px;border-radius:14px;border:1px solid var(--border);
+    background:linear-gradient(135deg,rgba(255,170,0,.08),rgba(179,102,255,.1));font-size:.85em;
+}
+.sidebar-author b{color:var(--text-bright)}
 
-/* ===== FEATURES ===== */
-.features{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
-    gap:clamp(15px,3vw,20px);
+.main{padding:clamp(18px,3.2vw,40px) clamp(14px,3.2vw,44px) 60px;min-width:0}
+.page{animation:pageIn .45s ease both;max-width:900px}
+.crumbs{font-size:.8em;color:var(--gray);margin-bottom:10px;text-transform:uppercase;letter-spacing:.8px}
+.page h1{
+    font-size:clamp(1.9em,4.5vw,2.7em);line-height:1.15;margin-bottom:14px;
+    background:linear-gradient(135deg,var(--gold),var(--pink),var(--purple),var(--gold));
+    background-size:300% 300%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:gradientMove 6s ease-in-out infinite;
 }
-.feature-card{
-    background:var(--card); padding:clamp(18px,3vw,25px);
-    border-radius:16px; border-left:4px solid var(--purple);
-    transition:transform .5s cubic-bezier(.175,.885,.32,1.275),
-               box-shadow .3s,border-color .3s,background var(--transition);
-    cursor:default;
+.page h2{
+    color:var(--gold);margin:38px 0 14px;padding-bottom:8px;font-size:clamp(1.3em,3vw,1.65em);
+    border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--purple),var(--pink),transparent) 1;
 }
-.feature-card:hover{
-    transform:translateY(-10px) scale(1.02);
-    box-shadow:0 20px 40px var(--shadow);
-    border-left-color:var(--gold);
+.page h3{color:var(--text-bright);margin:24px 0 8px;font-size:1.15em}
+.page h4{color:var(--purple);margin:16px 0 6px;font-size:1em}
+.page p{margin:10px 0}
+.page ul,.page ol{margin:10px 0 10px 24px}
+.page li{margin:4px 0}
+.lead{font-size:1.12em;color:var(--text);max-width:760px}
+.page code,.inline-code{
+    background:var(--code-bg);color:var(--code-text);padding:2px 7px;border-radius:6px;
+    font-family:'Cascadia Code','Courier New',monospace;font-size:.88em;word-break:break-word;
 }
-.feature-card h3{color:var(--gold);margin-bottom:10px;font-size:clamp(1em,2vw,1.2em)}
-.feature-card p{font-size:clamp(.9em,1.5vw,1em)}
+.codeblock{position:relative;margin:14px 0}
+.codeblock pre{
+    background:var(--pre-bg);color:var(--green);padding:16px 18px;border-radius:12px;overflow-x:auto;
+    border-left:3px solid var(--purple);border-top:1px solid var(--border-subtle);border-right:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);
+    font-family:'Cascadia Code','Courier New',monospace;font-size:.88em;line-height:1.55;
+}
+.copy-btn{
+    position:absolute;top:8px;right:8px;background:var(--toggle-bg);border:1px solid var(--toggle-border);
+    color:var(--gray);border-radius:8px;padding:3px 10px;font-size:.75em;cursor:pointer;opacity:0;transition:opacity .2s,background .2s
+}
+.codeblock:hover .copy-btn,.copy-btn:focus-visible{opacity:1}
+.copy-btn:hover{background:var(--toggle-hover);color:var(--text-bright)}
+.table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0;border-radius:12px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:460px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:.93em;vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{color:var(--gold);background:var(--card);font-size:.9em;text-transform:uppercase;letter-spacing:.5px}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--hover-row)}
+td code{white-space:nowrap}
 
-/* ===== TABLE ===== */
-.table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border-radius:8px}
-table{width:100%;border-collapse:collapse;min-width:480px}
-th,td{
-    padding:clamp(10px,2vw,14px); text-align:left;
-    border-bottom:1px solid var(--border);
-    font-size:clamp(.85em,1.5vw,1em);
-    transition:background var(--transition);
-}
-th{color:var(--gold);font-size:clamp(.95em,1.8vw,1.1em);background:var(--card)}
-tr{transition:background .3s}
-tr:hover{background:var(--hover-row)}
-table code{
-    font-size:clamp(.75em,1.2vw,.9em); white-space:nowrap;
-    font-family:'Courier New',monospace;
-    color:var(--yellow); background:var(--code-bg);
-    padding:2px 6px; border-radius:4px;
-}
+.callout{margin:16px 0;padding:14px 18px;border-radius:12px;border:1px solid var(--border);border-left-width:4px;background:var(--card)}
+.callout.note{border-left-color:var(--cyan)}
+.callout.warn{border-left-color:var(--gold)}
+.callout.ok{border-left-color:var(--green)}
+.callout b.c-title{display:block;color:var(--text-bright);margin-bottom:2px}
+.callout p{margin:4px 0}
 
-/* ===== LANGUAGES ===== */
-.lang-grid{display:flex;flex-wrap:wrap;gap:clamp(6px,1.5vw,10px);justify-content:center}
-.lang-item{
-    background:var(--card);
-    padding:clamp(6px,1.5vw,10px) clamp(12px,2.5vw,18px);
-    border-radius:30px;
-    font-size:clamp(.8em,1.5vw,.95em);
-    border:1px solid var(--border);
-    transition:all .4s ease;
-    cursor:default; white-space:nowrap;
-    opacity:0; transform:translateY(20px);
-}
-.lang-item.visible{opacity:1;transform:translateY(0)}
-.lang-item:hover{
-    transform:scale(1.08);
-    background:var(--purple); color:#fff;
-    border-color:var(--purple);
-    box-shadow:0 10px 30px rgba(179,102,255,.3);
-}
-
-/* ===== TUTORIAL ===== */
-.tutorial{
-    background:var(--card); padding:clamp(20px,4vw,30px);
-    border-radius:16px;
-    transition:box-shadow .3s,background var(--transition);
-}
-.tutorial:hover{box-shadow:0 10px 30px var(--shadow)}
-.tutorial h3{
-    color:var(--gold);
-    margin:clamp(20px,3vw,25px) 0 clamp(8px,1.5vw,12px);
-    font-size:clamp(1.1em,2.5vw,1.4em);
-}
-.tutorial h3:first-child{margin-top:0}
-.tutorial code{
-    background:var(--code-bg); padding:3px 10px; border-radius:6px;
-    color:var(--yellow); font-size:clamp(.8em,1.3vw,.95em);
-    word-break:break-word; font-family:'Courier New',monospace;
-}
-.tutorial pre{
-    background:var(--pre-bg); padding:clamp(12px,2vw,18px);
-    border-radius:8px; overflow-x:auto;
-    color:var(--green); margin:12px 0;
-    font-size:clamp(.8em,1.3vw,.95em);
-    border-left:3px solid var(--purple);
-    white-space:pre-wrap; word-break:break-word;
-    font-family:'Courier New',monospace;
-    transition:background var(--transition);
-}
-.tutorial p{font-size:clamp(.9em,1.5vw,1em)}
-.step{
-    display:flex; gap:15px; margin:15px 0; flex-wrap:wrap; align-items:flex-start;
-    opacity:0; transform:translateX(-20px);
-    transition:opacity .6s ease,transform .6s ease;
-}
-.step.visible{opacity:1;transform:translateX(0)}
-.step-num{
-    background:var(--purple); color:#fff;
-    width:35px; height:35px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-weight:bold; flex-shrink:0;
-    font-size:clamp(.9em,1.5vw,1em);
-}
-.step-content{flex:1;min-width:0;width:100%}
-
-/* ===== PLATFORM BUTTONS ===== */
-.platform-buttons{
-    display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
-    margin:30px 0;
-}
-.platform-btn{
-    display:inline-flex; align-items:center; gap:10px;
-    padding:12px 24px; border-radius:60px;
-    text-decoration:none; font-family:inherit; font-weight:600;
-    font-size:.95em; color:#fff;
-    border:1px solid rgba(255,255,255,.08); cursor:pointer;
-    transition:all .5s cubic-bezier(.23,1,.32,1);
-    box-shadow:0 4px 20px rgba(0,0,0,.3);
-    position:relative; overflow:hidden;
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    animation:subtleFloat 4s ease-in-out infinite;
-    min-height:48px; -webkit-tap-highlight-color:transparent;
-}
-.platform-btn svg{
-    width:22px; height:22px; fill:currentColor; flex-shrink:0;
-    transition:transform .5s cubic-bezier(.34,1.56,.64,1);
-    position:relative; z-index:2;
-}
-.platform-btn > span:not(.badge):not(.btn-glow){position:relative;z-index:2}
-.platform-btn .badge{
-    background:rgba(255,255,255,.15); padding:2px 10px; border-radius:30px;
-    font-size:.65em; font-weight:600; color:rgba(255,255,255,.9);
-    border:1px solid rgba(255,255,255,.1);
-    transition:all .4s ease; letter-spacing:.3px;
-    position:relative; z-index:2;
-}
-.platform-btn .btn-glow{
-    position:absolute; inset:-2px; border-radius:62px;
-    background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.3),transparent 60%);
-    opacity:0; transition:opacity .6s ease; z-index:0;
-    animation:rotateGlow 3s linear infinite; pointer-events:none;
-}
-.platform-btn:hover .btn-glow{opacity:1}
-.platform-btn:hover{transform:translateY(-4px) scale(1.05);animation-play-state:paused}
-.platform-btn:hover svg{transform:rotate(-6deg) scale(1.1);filter:drop-shadow(0 0 16px rgba(255,255,255,.2))}
-.github-btn{background:linear-gradient(135deg,#24292e,#1a1a2e)}
-.github-btn:hover{box-shadow:0 12px 40px rgba(110,84,148,.35)}
-.github-btn .btn-glow{background:conic-gradient(from 0deg,transparent,rgba(179,102,255,.5),transparent 60%)}
-.modrinth-btn{background:linear-gradient(135deg,#1bd96a,#0fa84a)}
-.modrinth-btn:hover{box-shadow:0 12px 40px rgba(27,217,106,.35)}
-.modrinth-btn .btn-glow{background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.5),transparent 60%)}
-.spigot-btn{background:linear-gradient(135deg,#db6a1b,#a84a0f)}
-.spigot-btn:hover{box-shadow:0 12px 40px rgba(219,106,27,.35)}
-.spigot-btn .btn-glow{background:conic-gradient(from 0deg,transparent,rgba(255,200,100,.5),transparent 60%)}
-
-/* ===== DOWNLOAD SECTION ===== */
-.download-buttons{
-    display:flex; flex-wrap:wrap; gap:16px; justify-content:center;
-    margin:30px 0;
-}
-.dl-btn{
-    display:inline-flex; align-items:center; gap:12px;
-    padding:14px 28px; border-radius:60px;
-    text-decoration:none; font-family:inherit; font-weight:700;
-    font-size:1em; color:#fff;
-    border:none; cursor:pointer;
-    transition:all .4s cubic-bezier(.23,1,.32,1);
-    box-shadow:0 6px 24px rgba(0,0,0,.35);
-    position:relative; overflow:hidden;
-    min-height:52px; -webkit-tap-highlight-color:transparent;
-}
-.dl-btn svg{width:24px;height:24px;fill:currentColor;flex-shrink:0}
-.dl-btn.paper-btn{background:linear-gradient(135deg,#ff6b6b,#ee5a24)}
-.dl-btn.paper-btn:hover{box-shadow:0 12px 36px rgba(238,90,36,.4);transform:translateY(-3px) scale(1.03)}
-.dl-btn.spigot-dl-btn{background:linear-gradient(135deg,#f39c12,#e67e22)}
-.dl-btn.spigot-dl-btn:hover{box-shadow:0 12px 36px rgba(230,126,34,.4);transform:translateY(-3px) scale(1.03)}
-.dl-btn:active{transform:translateY(0) scale(1)}
-.dl-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-
-/* ===== DOWNLOAD STATS ===== */
-.download-stats{
-    display:flex; flex-wrap:wrap; gap:20px; justify-content:center;
-    margin:25px 0;
-    padding:clamp(18px,3vw,25px);
-    background:var(--card);
-    border-radius:16px;
+.hero{
+    position:relative;padding:clamp(26px,5vw,48px);border-radius:24px;overflow:hidden;margin-bottom:28px;
+    background:linear-gradient(135deg,rgba(255,170,0,.14),rgba(179,102,255,.18),rgba(56,225,255,.1));
     border:1px solid var(--border);
 }
-.stat-item{
-    text-align:center; flex:1 1 140px; min-width:120px;
+.hero::before{
+    content:'';position:absolute;inset:-2px;border-radius:26px;padding:2px;pointer-events:none;
+    background:conic-gradient(from 0deg,transparent,rgba(255,170,0,.6),transparent 30%,rgba(179,102,255,.6),transparent 60%,rgba(56,225,255,.5),transparent);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    animation:rotateGlow 8s linear infinite;opacity:.7;
 }
+.hero-chip{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;font-size:.85em;font-weight:700;
+    background:var(--glass);border:1px solid var(--border);color:var(--text-bright);margin-bottom:14px;text-decoration:none!important
+}
+.hero-chip img{width:22px;height:22px;border-radius:50%}
+.hero-chip b{color:var(--gold)}
+.hero h1{font-size:clamp(2.4em,8vw,4em);margin-bottom:10px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badges img{height:20px;width:auto}
+.btn{
+    display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:60px;font-weight:700;font-size:.95em;
+    color:#fff!important;text-decoration:none!important;border:1px solid rgba(255,255,255,.1);cursor:pointer;
+    transition:transform .3s cubic-bezier(.23,1,.32,1),box-shadow .3s;min-height:46px;position:relative;overflow:hidden;
+    box-shadow:0 4px 20px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.btn small{opacity:.85;font-weight:600;background:rgba(255,255,255,.18);border-radius:20px;padding:1px 9px;font-size:.78em}
+.btn-primary{background:linear-gradient(135deg,var(--gold),#ff7a00)}
+.btn-primary:hover{box-shadow:0 12px 34px rgba(255,140,0,.4)}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#7a2ee0)}
+.btn-purple:hover{box-shadow:0 12px 34px rgba(179,102,255,.4)}
+.btn-ghost{background:var(--toggle-bg);color:var(--text-bright)!important}
+.btn-github{background:linear-gradient(135deg,#2b3137,#1a1a2e)}
+.btn-github:hover{box-shadow:0 12px 34px rgba(110,84,148,.4)}
+.btn-modrinth{background:linear-gradient(135deg,#1bd96a,#0fa84a)}
+.btn-modrinth:hover{box-shadow:0 12px 34px rgba(27,217,106,.4)}
+.btn-spigot{background:linear-gradient(135deg,#f08a24,#c25a0c)}
+.btn-spigot:hover{box-shadow:0 12px 34px rgba(219,106,27,.4)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+
+.dl-card{
+    margin:22px 0;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--border);
+    border-top:3px solid var(--gold);
+}
+.dl-card h3{margin:0 0 4px;color:var(--text-bright)}
+.dl-meta{color:var(--gray);font-size:.88em;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0}
+.stat{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--border);text-align:center}
 .stat-value{
-    font-size:clamp(1.6em,5vw,2.2em);
-    font-weight:800;
-    background:linear-gradient(135deg,var(--gold),var(--purple));
-    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-    background-clip:text;
-    line-height:1.2;
+    font-size:2em;font-weight:800;line-height:1.2;
+    background:linear-gradient(135deg,var(--gold),var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
 }
-.stat-label{
-    font-size:clamp(.75em,1.5vw,.85em);
-    color:var(--gray);
-    margin-top:4px;
-    text-transform:uppercase;
-    letter-spacing:.5px;
-}
-.stat-value.loading{opacity:.5}
-.stat-value.error{color:var(--red);background:none;-webkit-text-fill-color:var(--red)}
+.stat-label{font-size:.78em;color:var(--gray);text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
 
-/* ===== FOOTER ===== */
-footer{
-    text-align:center; padding:clamp(20px,4vw,30px);
-    color:var(--gray); border-top:1px solid var(--border);
-    margin-top:clamp(30px,6vw,50px);
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:16px 0}
+.card{
+    background:var(--card);padding:20px;border-radius:16px;border:1px solid var(--border);border-left:4px solid var(--purple);
+    transition:transform .45s cubic-bezier(.175,.885,.32,1.275),box-shadow .3s,border-left-color .3s;color:var(--text);text-decoration:none!important;display:block
 }
-footer p{font-size:clamp(.85em,1.5vw,1em);margin:4px 0}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px var(--shadow);border-left-color:var(--gold)}
+.card h3,.card h4{margin:0 0 6px;color:var(--gold);font-size:1.05em}
+.card p{margin:0;font-size:.92em}
+.lang-grid{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.lang-item{
+    background:var(--card);padding:7px 15px;border-radius:30px;font-size:.9em;border:1px solid var(--border);
+    transition:all .3s ease;cursor:default;white-space:nowrap;position:relative
+}
+.lang-item:hover{transform:scale(1.07);background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 10px 26px rgba(179,102,255,.35)}
+.lang-item.new{border-color:var(--pink)}
+.lang-item.new::after{content:'NEW';margin-left:8px;font-size:.62em;font-weight:800;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;padding:1px 6px;border-radius:10px;vertical-align:middle}
+.tag{display:inline-block;font-size:.72em;font-weight:800;padding:2px 9px;border-radius:20px;background:var(--code-bg);color:var(--text);vertical-align:middle;margin-left:6px}
+.tag.pre{background:rgba(255,170,0,.2);color:var(--gold)}
+.tag.latest{background:linear-gradient(135deg,#1bd96a,#0fa84a);color:#fff}
+.tag.nor{background:rgba(255,85,85,.18);color:var(--red)}
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:768px){
-    .header-controls{position:static;justify-content:center;margin-bottom:24px}
-    .ctrl-btn{font-size:.85em}
-}
-@media(max-width:600px){
-    header::before,header::after{display:none}
-    .table-wrapper{margin:10px calc(-1 * clamp(15px,3vw,20px));padding:0 clamp(15px,3vw,20px)}
-    table{min-width:400px}
-    .lang-item{white-space:normal;font-size:.8em}
-    .platform-btn{padding:10px 18px;font-size:.85em;gap:8px}
-    .platform-btn svg{width:18px;height:18px}
-    .platform-btn .badge{display:none}
-    .dl-btn{padding:12px 22px;font-size:.9em;gap:8px;min-height:46px}
-    .dl-btn svg{width:20px;height:20px}
-}
-@media(max-width:400px){
-    table{min-width:320px}
-    th,td{padding:8px;font-size:.75em}
-    table code{font-size:.7em}
-    .feature-card{padding:15px}
-    .platform-btn{padding:8px 14px;font-size:.75em;gap:6px;border-radius:40px}
-    .platform-btn svg{width:16px;height:16px}
-    .ctrl-btn{padding:6px 10px;font-size:.75em;min-height:38px}
-    .dl-btn{padding:10px 16px;font-size:.8em;gap:6px;border-radius:40px;min-height:42px}
-    .dl-btn svg{width:18px;height:18px}
-    .download-stats{gap:12px;padding:15px}
-    .stat-value{font-size:1.4em}
-}
+details{margin:10px 0;border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+summary{cursor:pointer;padding:13px 18px;font-weight:700;color:var(--text-bright);list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--gold);font-size:1.3em;line-height:1}
+details[open] summary::after{content:'−'}
+details[open] summary{border-bottom:1px solid var(--border)}
+details .d-body{padding:4px 18px 14px}
 
-/* ===== SCROLLBAR ===== */
-::-webkit-scrollbar{width:10px;height:10px}
-::-webkit-scrollbar-track{background:var(--bg-alt)}
+.release{
+    margin:18px 0;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--border);
+    border-left:4px solid var(--purple);
+}
+.release.is-latest{border-left-color:#1bd96a}
+.release-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
+.release-head h3{margin:0;color:var(--text-bright);font-size:1.3em}
+.release-date{color:var(--gray);font-size:.85em}
+.release-body{margin-top:10px;border-top:1px solid var(--border-subtle);padding-top:10px;font-size:.93em}
+.release-body h4{color:var(--gold);margin:14px 0 4px}
+.assets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.asset{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;font-size:.82em;font-weight:600;
+    background:var(--code-bg);color:var(--text)!important;text-decoration:none!important;border:1px solid var(--border);transition:all .2s
+}
+.asset:hover{background:var(--purple);color:#fff!important;border-color:var(--purple)}
+.asset span{color:var(--gray)}
+.asset:hover span{color:#fff}
+.skeleton{height:90px;border-radius:16px;margin:16px 0;background:linear-gradient(90deg,var(--card),var(--card-hover),var(--card));background-size:200% 100%;animation:gradientMove 1.6s linear infinite}
+
+.author-card{
+    display:flex;flex-wrap:wrap;gap:22px;align-items:center;padding:26px;border-radius:22px;margin:18px 0;
+    background:linear-gradient(135deg,rgba(255,170,0,.14),rgba(179,102,255,.16),rgba(255,95,162,.1));border:1px solid var(--border)
+}
+.author-card img{width:118px;height:118px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 34px rgba(255,170,0,.35);background:var(--card)}
+.author-card h2{margin:0;padding:0;border:none!important;border-image:none!important;color:var(--text-bright);font-size:1.8em}
+.author-card p{margin:4px 0}
+
+.toc{
+    position:sticky;top:calc(var(--topbar) + 24px);align-self:start;max-height:calc(100vh - var(--topbar) - 48px);
+    overflow-y:auto;padding:22px 18px 22px 8px;font-size:.85em
+}
+.toc-title{font-size:.72em;text-transform:uppercase;letter-spacing:1.2px;color:var(--gray);font-weight:700;margin-bottom:8px}
+.toc a{display:block;padding:4px 0 4px 12px;color:var(--gray);border-left:2px solid var(--border);text-decoration:none!important;cursor:pointer;transition:all .2s}
+.toc a:hover,.toc a.active{color:var(--gold);border-left-color:var(--gold)}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:50px;flex-wrap:wrap}
+.pager a{
+    flex:1 1 220px;padding:14px 18px;border-radius:14px;border:1px solid var(--border);background:var(--card);
+    text-decoration:none!important;transition:all .25s;color:var(--text)
+}
+.pager a:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 12px 26px var(--shadow)}
+.pager small{display:block;color:var(--gray);text-transform:uppercase;font-size:.7em;letter-spacing:.8px}
+.pager b{color:var(--gold)}
+.pager .next{text-align:right}
+
+.site-footer{
+    position:relative;z-index:1;text-align:center;padding:30px 16px;border-top:1px solid var(--border);color:var(--gray);
+    background:var(--glass)
+}
+.site-footer p{margin:4px 0;font-size:.92em}
+.site-footer b{color:var(--text-bright)}
+.overlay{display:none}
+
+@media(max-width:1180px){
+    .layout{grid-template-columns:var(--sidebar) minmax(0,1fr)}
+    .toc{display:none}
+}
+@media(max-width:860px){
+    .layout{grid-template-columns:minmax(0,1fr)}
+    .menu-btn{display:inline-flex}
+    .sidebar{
+        position:fixed;top:var(--topbar);left:0;bottom:0;width:min(310px,86vw);height:auto;z-index:150;
+        background:var(--bg-alt);transform:translateX(-102%);transition:transform .3s ease;border-right:1px solid var(--border);
+        box-shadow:20px 0 50px var(--shadow)
+    }
+    body.menu-open .sidebar{transform:translateX(0)}
+    body.menu-open .overlay{display:block;position:fixed;inset:var(--topbar) 0 0 0;background:rgba(0,0,0,.5);z-index:140}
+    .brand-by{display:none}
+    .search kbd{display:none}
+}
+@media(max-width:560px){
+    .brand-name{display:none}
+    .ctrl-btn{padding:8px 11px}
+    .page h1{font-size:1.8em}
+    .hero{border-radius:18px}
+    .btn{padding:10px 16px;font-size:.88em}
+    .author-card{justify-content:center;text-align:center}
+}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px}
 ::-webkit-scrollbar-thumb:hover{background:var(--purple)}
 </style>
 </head>
 <body>
 
-<!-- ===== PAGE LOADER ===== -->
+<div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
 <div id="page-loader">
     <img class="loader-logo" src="https://i.ibb.co/0RpM2yYS/all-platforms.png" alt="CustomTPA">
     <div class="loader-spinner"></div>
-    <div class="loader-text" data-i18n="loaderText">Loading...</div>
+    <div class="loader-text" id="loaderText">Loading...</div>
 </div>
 
-<header>
-    <div class="header-controls">
-        <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">🇷🇺 Русский</button>
-        <button id="themeToggle" class="ctrl-btn theme-toggle" type="button" aria-label="Toggle theme">🌙</button>
+<header class="topbar">
+    <button class="ctrl-btn menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+    <a class="brand" href="#/home">
+        <img src="https://i.ibb.co/JR9kvR91/Custom-TPA-2-1.png" alt="">
+        <span><span class="brand-name">CustomTPA</span><span class="brand-by" id="brandBy"></span></span>
+    </a>
+    <div class="search">
+        <span class="s-ico" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+        <div class="search-results" id="searchResults" role="listbox"></div>
     </div>
-    <h1 class="fade-in">🌐 CustomTPA</h1>
-    <p class="subtitle fade-in delay-1" data-i18n="subtitle"></p>
-    <div class="version-badge fade-in delay-1" data-i18n="versionBadge"></div>
-    <div class="badges fade-in delay-2" id="badges"></div>
+    <button id="langToggle" class="ctrl-btn" type="button" aria-label="Switch language">🇷🇺 Русский</button>
+    <button id="themeToggle" class="ctrl-btn" type="button" aria-label="Toggle theme">🌙</button>
 </header>
+<div class="overlay" id="overlay"></div>
 
-<div class="container">
-
-    <!-- ===== DOWNLOAD BUTTONS ===== -->
-    <div class="download-buttons">
-        <a href="https://github.com/MrKronick/CustomTPA/releases/download/v2.3.0/CustomTPA-2.3.0-paper.jar"
-           target="_blank" rel="noopener" class="dl-btn paper-btn" data-dl="paper">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-6 2v2h12v-2H6z"/></svg>
-            <span data-i18n="dlPaper">Paper 2.3.0</span>
-        </a>
-        <a href="https://github.com/MrKronick/CustomTPA/releases/download/v2.3.0/CustomTPA-2.3.0-spigot.jar"
-           target="_blank" rel="noopener" class="dl-btn spigot-dl-btn" data-dl="spigot">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-6 2v2h12v-2H6z"/></svg>
-            <span data-i18n="dlSpigot">Spigot 2.3.0</span>
-        </a>
-    </div>
-
-    <!-- ===== DOWNLOAD STATS ===== -->
-    <div class="download-stats" id="downloadStats">
-        <div class="stat-item">
-            <div class="stat-value loading" id="ghDownloads">—</div>
-            <div class="stat-label" data-i18n="statGitHub">GitHub</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value loading" id="siteDownloads">0</div>
-            <div class="stat-label" data-i18n="statSite">Site</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-value loading" id="totalDownloads">—</div>
-            <div class="stat-label" data-i18n="statTotal">Total</div>
-        </div>
-    </div>
-
-    <div class="platform-buttons">
-        <a href="https://github.com/MrKronick/CustomTPA/releases" target="_blank" rel="noopener" class="platform-btn github-btn">
-            <span class="btn-glow"></span>
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            <span>GitHub</span><span class="badge">v2.3.0</span>
-        </a>
-        <a href="https://modrinth.com/plugin/customtpa" target="_blank" rel="noopener" class="platform-btn modrinth-btn">
-            <span class="btn-glow"></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22.5c-5.799 0-10.5-4.701-10.5-10.5S6.201 1.5 12 1.5 22.5 6.201 22.5 12 17.799 22.5 12 22.5z" fill="currentColor"/><path d="M15.6 7.2h-3.6v3.6h3.6V7.2zm0 6h-3.6v3.6h3.6v-3.6zm-6-6H6v3.6h3.6V7.2zm0 6H6v3.6h3.6v-3.6z" fill="currentColor"/></svg>
-            <span>Modrinth</span><span class="badge">Download</span>
-        </a>
-        <a href="https://www.spigotmc.org/resources/customtpa.136316/" target="_blank" rel="noopener" class="platform-btn spigot-btn">
-            <span class="btn-glow"></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" fill="currentColor"/><path d="M12 6l-2 4h4l-2-4zm0 12l2-4h-4l2 4zm-4-6l4-2-4-2v4zm8 0l-4 2 4 2v-4z" fill="currentColor"/></svg>
-            <span>SpigotMC</span><span class="badge">v2.3.0</span>
-        </a>
-    </div>
-
-    <section id="features">
-        <h2 class="fade-in" data-i18n="featuresTitle"></h2>
-        <div class="features" id="featuresGrid"></div>
-    </section>
-
-    <section id="commands">
-        <h2 class="fade-in" data-i18n="commandsTitle"></h2>
-        <div class="table-wrapper">
-            <table>
-                <thead><tr>
-                    <th data-i18n="commandColCmd"></th>
-                    <th data-i18n="commandColDesc"></th>
-                </tr></thead>
-                <tbody id="commandsBody"></tbody>
-            </table>
-        </div>
-    </section>
-
-    <section id="languages">
-        <h2 class="fade-in" data-i18n="languagesTitle"></h2>
-        <div class="lang-grid" id="langGrid"></div>
-    </section>
-
-    <section id="getting-started">
-        <h2 class="fade-in" data-i18n="gettingStartedTitle"></h2>
-        <div class="tutorial fade-in delay-1" id="tutorial"></div>
-    </section>
-
+<div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Wiki navigation"></nav>
+    <main class="main" id="main"></main>
+    <aside class="toc" id="toc" aria-label="On this page"></aside>
 </div>
 
-<footer>
-    <p data-i18n="footerCopyright"></p>
-    <p>
-        <a href="https://modrinth.com/plugin/customtpa">Modrinth</a> ·
-        <a href="https://www.spigotmc.org/resources/customtpa.136316/">SpigotMC</a> ·
-        <a href="https://github.com/MrKronick/CustomTPA">GitHub</a> ·
-        <a href="https://bstats.org/plugin/bukkit/CustomTPA/32220">bStats</a>
-    </p>
-</footer>
+<footer class="site-footer" id="footer"></footer>
 
 <script>
-/* =========================================================
-   TRANSLATIONS
-   ========================================================= */
-const translations = {
-    en: {
-        pageTitle: "CustomTPA — Modern Teleport Requests",
-        loaderText: "Loading...",
-        subtitle: "Modern Teleport Requests for Paper, Spigot, Folia & more",
-        versionBadge: "v2.3.0 · 70 languages",
-        badgeServers: "Servers", badgePlayers: "Players", badgeDownloads: "Downloads",
-        dlPaper: "Paper 2.3.0",
-        dlSpigot: "Spigot 2.3.0",
-        statGitHub: "GitHub",
-        statSite: "Site",
-        statTotal: "Total",
-        featuresTitle: "✨ Features",
-        commandsTitle: "📋 Commands",
-        commandColCmd: "Command", commandColDesc: "Description",
-        languagesTitle: "🗣 Languages (70)",
-        gettingStartedTitle: "📖 Getting Started",
-        footerCopyright: "© 2026 MrKronick. Licensed under GPLv3.",
+(function(){
+'use strict';
 
-        features: [
-            { icon:"🌍", title:"70 Languages", desc:"Automatic per-player language detection." },
-            { icon:"💰", title:"Vault Economy", desc:"Configurable cost for /tpa and /tpahere. Permission to bypass payment." },
-            { icon:"💬", title:"Chat Buttons", desc:"Clickable [✔ Accept] and [✘ Deny]." },
-            { icon:"⏳", title:"Teleport Delay", desc:"Configurable countdown with action bar." },
-            { icon:"🖼️", title:"GUI", desc:"/tpa gui with player heads." },
-            { icon:"🔔", title:"Update Checker", desc:"Notifications on new versions." },
-            { icon:"⚡", title:"Auto-Accept", desc:"/tpaauto for instant requests." },
-            { icon:"🗺", title:"World Whitelist / Blacklist", desc:"Flexible world filtering." },
-            { icon:"🎨", title:"MiniMessage", desc:"Gradients, RGB, legacy colors." },
-            { icon:"🔙", title:"TPA Back", desc:"/tpaback to return after teleport." },
-            { icon:"⚡", title:"Force TPA", desc:"Admin force-teleport (/tpaforce)." },
-            { icon:"📊", title:"Statistics", desc:"/tpastats for player stats." },
-            { icon:"🌟", title:"Warm Welcome", desc:"Message for new players." }
-        ],
-        commands: [
-            { cmd:"/tpa &lt;player&gt;", desc:"Request to teleport to a player" },
-            { cmd:"/tpahere &lt;player&gt;", desc:"Invite a player to teleport to you" },
-            { cmd:"/tpaccept [player]", desc:"Accept a request" },
-            { cmd:"/tpadeny [player]", desc:"Deny a request" },
-            { cmd:"/tpcancel", desc:"Cancel your outgoing request" },
-            { cmd:"/tpatoggle", desc:"Toggle receiving requests" },
-            { cmd:"/tpaauto", desc:"Toggle auto-accept" },
-            { cmd:"/tpa gui", desc:"Open graphical menu" },
-            { cmd:"/tpastats", desc:"View your teleport statistics" },
-            { cmd:"/tpaback", desc:"Return to previous location" },
-            { cmd:"/tpaforce &lt;player&gt;", desc:"Force-teleport (admin only)" },
-            { cmd:"/customtpa reload", desc:"Reload configuration" }
-        ],
-        tutorial: {
-            installTitle: "📥 Installation",
-            installSteps: [
-                { num:1, html:"Download the correct JAR for your server:", pre:"Paper/Purpur/Folia: CustomTPA-2.3.0-paper.jar\nSpigot/Bukkit: CustomTPA-2.3.0-spigot.jar" },
-                { num:2, html:"Place it into your server's <code>/plugins</code> folder." },
-                { num:3, html:"Start (or restart) your server. A <code>plugins/CustomTPA/config.yml</code> file will be generated." },
-                { num:4, html:"Open <code>config.yml</code> and adjust settings like delay, cooldown, sounds, world filtering, prices, etc." },
-                { num:5, html:"Customise messages in <code>plugins/CustomTPA/lang/messages_XX.yml</code>." },
-                { num:6, html:"Run <code>/customtpa reload</code> to apply changes without restarting." }
-            ],
-            configTitle: "🔧 Configuration Example (config.yml)",
-            configContent: "request-timeout: 60\ncooldown: 30\ndelay: 3\ncountdown-sound: \"ENTITY_EXPERIENCE_ORB_PICKUP\"\nrequest-sound:\n  enabled: true\n  sound: \"BLOCK_NOTE_BLOCK_PLING\"\ndaily-limit: 0\nworld-filter-mode: \"blacklist\"\nworld-filter-list:\n  - \"arena\"\n  - \"event_world\"\ntpa-back:\n  enabled: true\nforce-tpa:\n  enabled: true\nmax-log-days: 7\nupdate-checker: true\n# Cost for teleport request (0 = free)\ntpa-cost: 10\ntpahere-cost: 5",
-            messagesTitle: "🎨 Customizing Messages",
-            messagesDesc: "Edit <code>lang/messages_en.yml</code> (or any language file) to change colors and text. You can use MiniMessage tags (<code>&lt;gold&gt;</code>, <code>&lt;gradient&gt;</code>, etc.) or legacy codes (<code>&amp;a</code>, <code>&amp;l</code>).",
-            messagesExample: "prefix: \"<color:#ffaa00>[TPA]</color> \"\nrequest-sent: \"<gray>Request sent to <yellow>%other_name%</yellow></gray>\"",
-            addLangTitle: "🌍 Adding a New Language",
-            addLangDesc: "Copy <code>messages_en.yml</code>, rename it (e.g., <code>messages_de.yml</code>), translate the values, and run <code>/customtpa reload</code>. The plugin will automatically detect the player's locale.",
-            permsTitle: "🛡 Permissions",
-            permsDesc: "Use any permission plugin (e.g., LuckPerms) to grant these nodes:",
-            permsContent: "tpa.tpa\ntpa.tpahere\ntpa.accept\ntpa.deny\ntpa.cancel\ntpa.toggle\ntpa.auto\ntpa.gui\ncustomtpa.reload (admin)\ncustomtpa.force (admin)\ncustomtpa.bypass.delay\ncustomtpa.bypass.cooldown\ncustomtpa.bypass.blacklist\ncustomtpa.bypass.limit\ncustomtpa.bypass.cost",
-            placeholdersTitle: "🔄 PlaceholderAPI",
-            placeholdersDesc: "CustomTPA provides these placeholders:",
-            placeholdersContent: "%tpa_incoming%\n%tpa_has_incoming%\n%tpa_outgoing%\n%tpa_sent%\n%tpa_accepted%\n%tpa_denied%"
-        }
-    },
-    ru: {
-        pageTitle: "CustomTPA — Современные запросы телепортации",
-        loaderText: "Загрузка...",
-        subtitle: "Современные запросы телепортации для Paper, Spigot, Folia и других",
-        versionBadge: "v2.3.0 · 70 языков",
-        badgeServers: "Серверов", badgePlayers: "Игроков", badgeDownloads: "Скачиваний",
-        dlPaper: "Paper 2.3.0",
-        dlSpigot: "Spigot 2.3.0",
-        statGitHub: "GitHub",
-        statSite: "Сайт",
-        statTotal: "Всего",
-        featuresTitle: "✨ Возможности",
-        commandsTitle: "📋 Команды",
-        commandColCmd: "Команда", commandColDesc: "Описание",
-        languagesTitle: "🗣 Языки (70)",
-        gettingStartedTitle: "📖 Начало работы",
-        footerCopyright: "© 2026 MrKronick. Лицензия GPLv3.",
+var REPO = 'MrKronick/CustomTPA';
+var AUTHOR = 'MrKronick';
+var URLS = {
+    github: 'https://github.com/' + REPO,
+    author: 'https://github.com/MrKronick',
+    releases: 'https://github.com/' + REPO + '/releases',
+    tags: 'https://github.com/' + REPO + '/tags',
+    issues: 'https://github.com/' + REPO + '/issues',
+    modrinth: 'https://modrinth.com/plugin/customtpa',
+    spigot: 'https://www.spigotmc.org/resources/customtpa.136316/',
+    bstats: 'https://bstats.org/plugin/bukkit/CustomTPA/32220'
+};
+var CACHE_KEY = 'customtpa-wiki-releases-v1';
+var CACHE_MS = 30 * 60 * 1000;
 
-        features: [
-            { icon:"🌍", title:"70 языков", desc:"Автоматическое определение языка игрока." },
-            { icon:"💰", title:"Экономика Vault", desc:"Настраиваемая стоимость для /tpa и /tpahere. Право на обход оплаты." },
-            { icon:"💬", title:"Кнопки в чате", desc:"Кликабельные [✔ Принять] и [✘ Отклонить]." },
-            { icon:"⏳", title:"Задержка телепортации", desc:"Настраиваемый обратный отсчёт." },
-            { icon:"🖼️", title:"GUI", desc:"/tpa gui с головами игроков." },
-            { icon:"🔔", title:"Проверка обновлений", desc:"Уведомления о новых версиях." },
-            { icon:"⚡", title:"Автопринятие", desc:"/tpaauto для мгновенных запросов." },
-            { icon:"🗺", title:"Блэклист/Белый список миров", desc:"Гибкая фильтрация миров." },
-            { icon:"🎨", title:"MiniMessage", desc:"Градиенты, RGB, классические цвета." },
-            { icon:"🔙", title:"TPA Back", desc:"/tpaback для возврата после телепорта." },
-            { icon:"⚡", title:"Force TPA", desc:"Принудительная телепортация для админов." },
-            { icon:"📊", title:"Статистика", desc:"/tpastats для просмотра статистики игрока." },
-            { icon:"🌟", title:"Тёплый приём", desc:"Приветственное сообщение для новых игроков." }
-        ],
-        commands: [
-            { cmd:"/tpa &lt;игрок&gt;", desc:"Отправить запрос на телепортацию" },
-            { cmd:"/tpahere &lt;игрок&gt;", desc:"Пригласить игрока к себе" },
-            { cmd:"/tpaccept [игрок]", desc:"Принять запрос" },
-            { cmd:"/tpadeny [игрок]", desc:"Отклонить запрос" },
-            { cmd:"/tpcancel", desc:"Отменить свой запрос" },
-            { cmd:"/tpatoggle", desc:"Вкл/выкл приём запросов" },
-            { cmd:"/tpaauto", desc:"Вкл/выкл автопринятие" },
-            { cmd:"/tpa gui", desc:"Открыть графическое меню" },
-            { cmd:"/tpastats", desc:"Посмотреть статистику телепортаций" },
-            { cmd:"/tpaback", desc:"Вернуться на предыдущую позицию" },
-            { cmd:"/tpaforce &lt;игрок&gt;", desc:"Принудительная телепортация (только админ)" },
-            { cmd:"/customtpa reload", desc:"Перезагрузить конфигурацию" }
-        ],
-        tutorial: {
-            installTitle: "📥 Установка",
-            installSteps: [
-                { num:1, html:"Скачайте подходящий JAR для вашего сервера:", pre:"Paper/Purpur/Folia: CustomTPA-2.3.0-paper.jar\nSpigot/Bukkit: CustomTPA-2.3.0-spigot.jar" },
-                { num:2, html:"Поместите его в папку <code>/plugins</code> вашего сервера." },
-                { num:3, html:"Запустите (или перезапустите) сервер. Будет создан файл <code>plugins/CustomTPA/config.yml</code>." },
-                { num:4, html:"Откройте <code>config.yml</code> и настройте задержку, кулдаун, звуки, фильтрацию миров и цены." },
-                { num:5, html:"Настройте сообщения в <code>plugins/CustomTPA/lang/messages_XX.yml</code>." },
-                { num:6, html:"Выполните <code>/customtpa reload</code>, чтобы применить изменения без перезапуска." }
-            ],
-            configTitle: "🔧 Пример конфигурации (config.yml)",
-            configContent: "request-timeout: 60\ncooldown: 30\ndelay: 3\ncountdown-sound: \"ENTITY_EXPERIENCE_ORB_PICKUP\"\nrequest-sound:\n  enabled: true\n  sound: \"BLOCK_NOTE_BLOCK_PLING\"\ndaily-limit: 0\nworld-filter-mode: \"blacklist\"\nworld-filter-list:\n  - \"arena\"\n  - \"event_world\"\ntpa-back:\n  enabled: true\nforce-tpa:\n  enabled: true\nmax-log-days: 7\nupdate-checker: true\n# Стоимость отправки запроса (0 = бесплатно)\ntpa-cost: 10\ntpahere-cost: 5",
-            messagesTitle: "🎨 Настройка сообщений",
-            messagesDesc: "Отредактируйте <code>lang/messages_ru.yml</code> (или другой языковой файл), чтобы изменить цвета и текст. Можно использовать теги MiniMessage (<code>&lt;gold&gt;</code>, <code>&lt;gradient&gt;</code> и др.) или классические коды (<code>&amp;a</code>, <code>&amp;l</code>).",
-            messagesExample: "prefix: \"<color:#ffaa00>[TPA]</color> \"\nrequest-sent: \"<gray>Запрос отправлен игроку <yellow>%other_name%</yellow></gray>\"",
-            addLangTitle: "🌍 Добавление нового языка",
-            addLangDesc: "Скопируйте <code>messages_en.yml</code>, переименуйте (например, <code>messages_de.yml</code>), переведите значения и выполните <code>/customtpa reload</code>. Плагин автоматически определит локаль игрока.",
-            permsTitle: "🛡 Права (Permissions)",
-            permsDesc: "Используйте любой плагин прав (например, LuckPerms), чтобы выдать эти права:",
-            permsContent: "tpa.tpa\ntpa.tpahere\ntpa.accept\ntpa.deny\ntpa.cancel\ntpa.toggle\ntpa.auto\ntpa.gui\ncustomtpa.reload (админ)\ncustomtpa.force (админ)\ncustomtpa.bypass.delay\ncustomtpa.bypass.cooldown\ncustomtpa.bypass.blacklist\ncustomtpa.bypass.limit\ncustomtpa.bypass.cost",
-            placeholdersTitle: "🔄 PlaceholderAPI",
-            placeholdersDesc: "CustomTPA предоставляет следующие плейсхолдеры:",
-            placeholdersContent: "%tpa_incoming%\n%tpa_has_incoming%\n%tpa_outgoing%\n%tpa_sent%\n%tpa_accepted%\n%tpa_denied%"
-        }
-    }
+var state = {
+    lang: 'en', theme: 'dark', page: 'home',
+    releases: null, releasesError: false, releasesLoading: true,
+    modrinthDownloads: null
 };
 
-/* ===== 70 native language names ===== */
-const SUPPORTED_LANGUAGES = [
-    "🇬🇧 English","🇷🇺 Русский","🇺🇦 Українська","🇩🇪 Deutsch","🇫🇷 Français",
-    "🇪🇸 Español","🇧🇷 Português (BR)","🇵🇹 Português (PT)","🇹🇷 Türkçe","🇮🇹 Italiano",
-    "🇵🇱 Polski","🇨🇳 中文","🇯🇵 日本語","🇫🇮 Suomi","🇰🇷 한국어",
-    "🇸🇪 Svenska","🇳🇱 Nederlands","🇨🇿 Čeština","🇭🇺 Magyar","🇷🇴 Română",
-    "🇳🇴 Norsk","🇩🇰 Dansk","🇬🇷 Ελληνικά","🇮🇩 Bahasa Indonesia","🇸🇦 العربية",
-    "🇻🇳 Tiếng Việt","🇸🇰 Slovenčina","🇧🇬 Български","🇮🇱 עברית","🇹🇭 ไทย",
-    "🇵🇭 Filipino","🇮🇳 हिन्दी","🇭🇷 Hrvatski","🇸🇮 Slovenščina","🇱🇹 Lietuvių",
-    "🇱🇻 Latviešu","🇪🇪 Eesti","🇷🇸 Српски","🇲🇰 Македонски","🇪🇸 Català",
-    "🇧🇩 বাংলা","🇵🇰 اردو","🇮🇷 فارسی","🇲🇾 Bahasa Melayu","🇹🇿 Kiswahili",
-    "🇿🇦 Afrikaans","🇮🇸 Íslenska","🇪🇸 Galego","🇪🇸 Euskara","🌍 Esperanto",
-    "🇮🇳 ਪੰਜਾਬੀ","🇮🇳 मराठी","🇮🇳 తెలుగు","🇮🇳 தமிழ்","🇮🇳 ગુજરાતી",
-    "🇮🇳 ಕನ್ನಡ","🇮🇳 മലയാളം","🇳🇵 नेपाली","🇱🇰 සිංහල","🇲🇲 မြန်မာ",
-    "🇰🇿 Қазақша","🇺🇿 Oʻzbekcha","🇦🇿 Azərbaycan","🇬🇪 ქართული","🇦🇲 Հայերեն",
-    "🇰🇭 ខ្មែរ","🇱🇦 ລາວ","🇲🇳 Монгол","🇸🇴 Soomaali","🇿🇦 isiZulu"
+function L(en, ru){ return state.lang === 'ru' ? ru : en; }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function c(s){ return '<code>' + esc(s) + '</code>'; }
+function pre(s){ return '<div class="codeblock"><button class="copy-btn" type="button">' + L('Copy','Копировать') + '</button><pre>' + esc(s) + '</pre></div>'; }
+function note(kind, title, body){ return '<div class="callout ' + kind + '"><b class="c-title">' + title + '</b>' + body + '</div>'; }
+function table(head, rows){
+    return '<div class="table-wrapper"><table><thead><tr>' + head.map(function(h){ return '<th>' + h + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + rows.map(function(r){ return '<tr>' + r.map(function(x){ return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+}
+function fmtNum(n){ return (n == null) ? '—' : Number(n).toLocaleString(state.lang === 'ru' ? 'ru-RU' : 'en-US'); }
+function fmtDate(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleDateString(state.lang === 'ru' ? 'ru-RU' : 'en-US', { year:'numeric', month:'long', day:'numeric' });
+}
+function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+/* ---------- Markdown (release notes) ---------- */
+function inlineMd(s){
+    s = esc(s);
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    return s;
+}
+function md(text){
+    if (!text) return '';
+    var lines = String(text).replace(/\r/g,'').split('\n');
+    var out = [], list = null, inCode = false, buf = [];
+    function closeList(){ if (list){ out.push('</' + list + '>'); list = null; } }
+    lines.forEach(function(line){
+        if (/^```/.test(line)){
+            if (inCode){ out.push('<div class="codeblock"><pre>' + esc(buf.join('\n')) + '</pre></div>'); buf = []; inCode = false; }
+            else { closeList(); inCode = true; }
+            return;
+        }
+        if (inCode){ buf.push(line); return; }
+        var m;
+        if ((m = /^(#{1,6})\s+(.*)$/.exec(line))){ closeList(); out.push('<h4>' + inlineMd(m[2]) + '</h4>'); return; }
+        if ((m = /^\s*[-*]\s+(.*)$/.exec(line))){ if (list !== 'ul'){ closeList(); out.push('<ul>'); list = 'ul'; } out.push('<li>' + inlineMd(m[1]) + '</li>'); return; }
+        if ((m = /^\s*\d+\.\s+(.*)$/.exec(line))){ if (list !== 'ol'){ closeList(); out.push('<ol>'); list = 'ol'; } out.push('<li>' + inlineMd(m[1]) + '</li>'); return; }
+        if (/^\s*(---|\*\*\*)\s*$/.test(line)){ closeList(); out.push('<hr>'); return; }
+        if (!line.trim()){ closeList(); return; }
+        closeList();
+        out.push('<p>' + inlineMd(line) + '</p>');
+    });
+    closeList();
+    if (inCode) out.push('<div class="codeblock"><pre>' + esc(buf.join('\n')) + '</pre></div>');
+    return out.join('');
+}
+
+/* ---------- Data ---------- */
+var LANGUAGES = [
+    ['🇬🇧','English'],['🇷🇺','Русский'],['🇺🇦','Українська'],['🇩🇪','Deutsch'],['🇫🇷','Français'],
+    ['🇪🇸','Español'],['🇧🇷','Português (BR)'],['🇵🇹','Português (PT)'],['🇹🇷','Türkçe'],['🇮🇹','Italiano'],
+    ['🇵🇱','Polski'],['🇨🇳','中文'],['🇯🇵','日本語'],['🇫🇮','Suomi'],['🇰🇷','한국어'],
+    ['🇸🇪','Svenska'],['🇳🇱','Nederlands'],['🇨🇿','Čeština'],['🇭🇺','Magyar'],['🇷🇴','Română'],
+    ['🇳🇴','Norsk'],['🇩🇰','Dansk'],['🇬🇷','Ελληνικά'],['🇮🇩','Bahasa Indonesia'],['🇸🇦','العربية'],
+    ['🇻🇳','Tiếng Việt'],['🇸🇰','Slovenčina'],['🇧🇬','Български'],['🇮🇱','עברית'],['🇹🇭','ไทย'],
+    ['🇵🇭','Filipino'],['🇮🇳','हिन्दी'],['🇭🇷','Hrvatski'],['🇸🇮','Slovenščina'],['🇱🇹','Lietuvių'],
+    ['🇱🇻','Latviešu'],['🇪🇪','Eesti'],['🇷🇸','Српски'],['🇲🇰','Македонски'],['🇪🇸','Català'],
+    ['🇧🇩','বাংলা'],['🇵🇰','اردو'],['🇮🇷','فارسی'],['🇲🇾','Bahasa Melayu'],['🇹🇿','Kiswahili'],
+    ['🇿🇦','Afrikaans'],['🇮🇸','Íslenska'],['🇪🇸','Galego'],['🇪🇸','Euskara'],['🌍','Esperanto'],
+    ['🇮🇳','ਪੰਜਾਬੀ'],['🇮🇳','मराठी'],['🇮🇳','తెలుగు'],['🇮🇳','தமிழ்'],['🇮🇳','ગુજરાતી'],
+    ['🇮🇳','ಕನ್ನಡ'],['🇮🇳','മലയാളം'],['🇳🇵','नेपाली'],['🇱🇰','සිංහල'],['🇲🇲','မြန်မာ'],
+    ['🇰🇿','Қазақша'],['🇺🇿','Oʻzbekcha'],['🇦🇿','Azərbaycan'],['🇬🇪','ქართული'],['🇦🇲','Հայերեն'],
+    ['🇰🇭','ខ្មែរ'],['🇱🇦','ລາວ'],['🇲🇳','Монгол'],['🇸🇴','Soomaali'],['🇿🇦','isiZulu'],
+    ['🇪🇹','አማርኛ',true],['🌍','Kurdî',true],['🇦🇫','پښتو',true],['🇹🇯','Тоҷикӣ',true],['🇰🇬','Кыргызча',true]
 ];
 
-/* =========================================================
-   STATE & HELPERS
-   ========================================================= */
-let currentLang = 'en';
-let currentTheme = 'dark';
-let fadeObserver = null;
-let ghDownloads = null;   // null = not loaded yet
-let siteDownloads = 0;
+var FEATURES = [
+    ['🌍', '75 languages', '75 языков', 'Automatic per-player language detection.', 'Автоматическое определение языка игрока.'],
+    ['💰', 'Vault economy', 'Экономика Vault', 'Cost for /tpa and /tpahere with automatic refunds.', 'Цена за /tpa и /tpahere с автоматическим возвратом.'],
+    ['💬', 'Chat buttons', 'Кнопки в чате', 'Clickable Accept, Deny and Cancel.', 'Кликабельные «Принять», «Отклонить» и «Отмена».'],
+    ['⏳', 'Teleport delay', 'Задержка телепорта', 'Countdown in the action bar, cancelled by movement.', 'Отсчёт в action bar, отменяется при движении.'],
+    ['🖼️', 'GUI menu', 'Меню GUI', '/tpa gui with player heads and buttons.', '/tpa gui с головами игроков и кнопками.'],
+    ['⚡', 'Auto-accept', 'Автопринятие', '/tpaauto accepts /tpa requests instantly.', '/tpaauto мгновенно принимает запросы /tpa.'],
+    ['🗺', 'World filter', 'Фильтр миров', 'Blacklist or whitelist, checked twice.', 'Чёрный или белый список, проверяется дважды.'],
+    ['🎨', 'MiniMessage', 'MiniMessage', 'Gradients, HEX and legacy colours.', 'Градиенты, HEX и классические цвета.'],
+    ['🔙', 'TPA Back', 'TPA Back', '/tpaback returns you after a teleport.', '/tpaback возвращает после телепорта.'],
+    ['🛡', 'Force TPA', 'Force TPA', 'Admin teleport without a request.', 'Телепорт администратора без запроса.'],
+    ['📊', 'Statistics', 'Статистика', '/tpastats and PlaceholderAPI placeholders.', '/tpastats и плейсхолдеры PlaceholderAPI.'],
+    ['🏷️', 'Custom /help text', 'Свой текст в /help', 'Edit command descriptions in config.yml.', 'Описания команд меняются в config.yml.'],
+    ['🙈', 'Vanish friendly', 'Дружит с vanish', 'Hidden players cannot be targeted.', 'Скрытых игроков нельзя выбрать целью.'],
+    ['📜', 'Request log', 'Журнал запросов', 'Daily log files with automatic cleanup.', 'Логи по дням с автоматической очисткой.']
+];
 
-const SITE_COUNT_KEY = 'customtpa-site-downloads';
-const REPO = 'MrKronick/CustomTPA';
-const GH_API = `https://api.github.com/repos/${REPO}/releases`;
+var GROUPS = [
+    ['start', 'Getting started', 'Начало работы'],
+    ['usage', 'Usage', 'Использование'],
+    ['config', 'Configuration', 'Настройка'],
+    ['ref', 'Reference', 'Справочник'],
+    ['project', 'Project', 'Проект']
+];
 
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* ---------- Pages ---------- */
+var PAGES = [];
+function page(id, group, icon, en, ru, render, badge){ PAGES.push({ id:id, group:group, icon:icon, title:{ en:en, ru:ru }, render:render, badge:badge }); }
 
-function applyTheme(theme){
-    currentTheme = theme;
-    document.documentElement.setAttribute('data-theme', theme);
-    try{ localStorage.setItem('customtpa-theme', theme); }catch(e){}
-    const btn = document.getElementById('themeToggle');
-    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
-    const label = theme === 'dark'
-        ? (currentLang==='ru'?'Переключить на светлую тему':'Switch to light theme')
-        : (currentLang==='ru'?'Переключить на тёмную тему':'Switch to dark theme');
-    btn.setAttribute('aria-label', label);
-    document.getElementById('metaTheme').setAttribute('content', theme==='dark'?'#0d0d0d':'#f4f4f8');
-}
-
-/* =========================================================
-   SITE DOWNLOAD COUNTER (localStorage)
-   ========================================================= */
-function loadSiteDownloads(){
-    try{
-        const v = parseInt(localStorage.getItem(SITE_COUNT_KEY), 10);
-        siteDownloads = isNaN(v) ? 0 : v;
-    }catch(e){ siteDownloads = 0; }
-}
-function bumpSiteDownloads(){
-    siteDownloads++;
-    try{ localStorage.setItem(SITE_COUNT_KEY, String(siteDownloads)); }catch(e){}
-    renderDownloadStats();
-}
-
-/* =========================================================
-   GITHUB DOWNLOAD COUNTER
-   ========================================================= */
-async function fetchGitHubDownloads(){
-    const el = document.getElementById('ghDownloads');
-    const totalEl = document.getElementById('totalDownloads');
-    try{
-        const res = await fetch(GH_API, { headers: { 'Accept': 'application/vnd.github+json' } });
-        if (!res.ok) throw new Error('GitHub API ' + res.status);
-        const releases = await res.json();
-        let total = 0;
-        releases.forEach(rel => {
-            (rel.assets || []).forEach(a => { total += (a.download_count || 0); });
-        });
-        ghDownloads = total;
-        renderDownloadStats();
-    }catch(err){
-        console.warn('Could not fetch GitHub downloads:', err);
-        if (el){ el.textContent = '—'; el.classList.remove('loading'); el.classList.add('error'); }
-        if (totalEl){ totalEl.textContent = '—'; totalEl.classList.remove('loading'); totalEl.classList.add('error'); }
-    }
-}
-
-function formatNum(n){
-    if (n === null || n === undefined) return '—';
-    return n.toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US');
-}
-
-function renderDownloadStats(){
-    const ghEl = document.getElementById('ghDownloads');
-    const siteEl = document.getElementById('siteDownloads');
-    const totalEl = document.getElementById('totalDownloads');
-
-    if (ghEl){
-        ghEl.textContent = formatNum(ghDownloads);
-        ghEl.classList.remove('loading','error');
-    }
-    if (siteEl){
-        siteEl.textContent = formatNum(siteDownloads);
-        siteEl.classList.remove('loading');
-    }
-    if (totalEl){
-        if (ghDownloads === null){
-            totalEl.textContent = '—';
-            totalEl.classList.add('loading');
-        } else {
-            totalEl.textContent = formatNum(ghDownloads + siteDownloads);
-            totalEl.classList.remove('loading','error');
-        }
-    }
-}
-
-/* =========================================================
-   RENDERERS
-   ========================================================= */
-function renderBadges(t){
-    document.getElementById('badges').innerHTML = `
-        <img src="https://img.shields.io/bstats/servers/32220?label=${encodeURIComponent(t.badgeServers)}&style=flat-square" alt="${esc(t.badgeServers)}" loading="lazy">
-        <img src="https://img.shields.io/bstats/players/32220?label=${encodeURIComponent(t.badgePlayers)}&style=flat-square" alt="${esc(t.badgePlayers)}" loading="lazy">
-        <img src="https://img.shields.io/modrinth/dt/customtpa?label=${encodeURIComponent(t.badgeDownloads)}&style=flat-square" alt="${esc(t.badgeDownloads)}" loading="lazy">
-    `;
-}
-
-function renderFeatures(t){
-    document.getElementById('featuresGrid').innerHTML = t.features.map(f => `
-        <div class="feature-card">
-            <h3>${f.icon} ${esc(f.title)}</h3>
-            <p>${esc(f.desc)}</p>
-        </div>
-    `).join('');
-}
-
-function renderCommands(t){
-    document.getElementById('commandsBody').innerHTML = t.commands.map(c => `
-        <tr><td><code>${c.cmd}</code></td><td>${esc(c.desc)}</td></tr>
-    `).join('');
-}
-
-function renderLanguages(){
-    document.getElementById('langGrid').innerHTML =
-        SUPPORTED_LANGUAGES.map(l => `<span class="lang-item">${esc(l)}</span>`).join('');
-}
-
-function renderTutorial(t){
-    const tt = t.tutorial;
-    let html = '';
-
-    html += `<h3>${esc(tt.installTitle)}</h3>`;
-    tt.installSteps.forEach(s => {
-        html += `<div class="step">
-            <div class="step-num">${s.num}</div>
-            <div class="step-content">${s.html}${s.pre ? `<pre>${esc(s.pre)}</pre>` : ''}</div>
-        </div>`;
-    });
-
-    html += `<h3>${esc(tt.configTitle)}</h3>`;
-    html += `<pre>${esc(tt.configContent)}</pre>`;
-
-    html += `<h3>${esc(tt.messagesTitle)}</h3>`;
-    html += `<p>${tt.messagesDesc}</p>`;
-    html += `<pre>${esc(tt.messagesExample)}</pre>`;
-
-    html += `<h3>${esc(tt.addLangTitle)}</h3>`;
-    html += `<p>${tt.addLangDesc}</p>`;
-
-    html += `<h3>${esc(tt.permsTitle)}</h3>`;
-    html += `<p>${esc(tt.permsDesc)}</p>`;
-    html += `<pre>${esc(tt.permsContent)}</pre>`;
-
-    html += `<h3>${esc(tt.placeholdersTitle)}</h3>`;
-    html += `<p>${esc(tt.placeholdersDesc)}</p>`;
-    html += `<pre>${esc(tt.placeholdersContent)}</pre>`;
-
-    document.getElementById('tutorial').innerHTML = html;
-}
-
-function renderContent(lang){
-    currentLang = lang;
-    const t = translations[lang];
-
-    document.documentElement.setAttribute('lang', lang);
-    document.title = t.pageTitle;
-    try{ localStorage.setItem('customtpa-lang', lang); }catch(e){}
-
-    /* data-i18n text updates */
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key]) el.textContent = t[key];
-    });
-
-    /* update lang button */
-    const langBtn = document.getElementById('langToggle');
-    langBtn.textContent = lang === 'en' ? '🇷🇺 Русский' : '🇬🇧 English';
-    langBtn.setAttribute('aria-label', lang === 'en' ? 'Переключить на русский' : 'Switch to English');
-
-    /* refresh theme button aria-label according to language */
-    applyTheme(currentTheme);
-
-    /* dynamic sections */
-    renderBadges(t);
-    renderFeatures(t);
-    renderCommands(t);
-    renderLanguages();
-    renderTutorial(t);
-
-    /* re-render stats with new locale formatting */
-    renderDownloadStats();
-
-    /* fade-in for new elements */
-    initFadeIn();
-}
-
-/* =========================================================
-   FADE-IN OBSERVER
-   ========================================================= */
-function initFadeIn(){
-    const elements = document.querySelectorAll('.fade-in, .feature-card, .lang-item, .step');
-
-    elements.forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-            el.classList.add('visible');
-        }
-    });
-
-    if (fadeObserver) fadeObserver.disconnect();
-    if (!('IntersectionObserver' in window)) {
-        elements.forEach(el => el.classList.add('visible'));
-        return;
-    }
-    fadeObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (e.isIntersecting) e.target.classList.add('visible');
-        });
-    }, { threshold: 0.1 });
-
-    elements.forEach(el => {
-        if (!el.classList.contains('visible')) fadeObserver.observe(el);
-    });
-}
-
-/* =========================================================
-   PAGE LOADER
-   ========================================================= */
-function hideLoader(){
-    const loader = document.getElementById('page-loader');
-    if (!loader) return;
-    loader.classList.add('hidden');
-    setTimeout(() => { loader.style.display = 'none'; }, 700);
-}
-
-/* =========================================================
-   INIT
-   ========================================================= */
-(function init(){
-    /* ---- language ---- */
-    let lang;
-    try{ lang = localStorage.getItem('customtpa-lang'); }catch(e){}
-    if (!lang) {
-        const bl = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-        lang = bl.startsWith('ru') ? 'ru' : 'en';
-    }
-    if (!['en','ru'].includes(lang)) lang = 'en';
-
-    /* ---- theme ---- */
-    let theme;
-    try{ theme = localStorage.getItem('customtpa-theme'); }catch(e){}
-    if (!theme) {
-        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-            ? 'light' : 'dark';
-    }
-    applyTheme(theme);
-
-    /* ---- load site counter ---- */
-    loadSiteDownloads();
-
-    /* ---- render ---- */
-    renderContent(lang);
-
-    /* ---- download button click counters ---- */
-    document.querySelectorAll('[data-dl]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            bumpSiteDownloads();
-        });
-    });
-
-    /* ---- GitHub download stats ---- */
-    fetchGitHubDownloads();
-
-    /* ---- controls ---- */
-    document.getElementById('langToggle').addEventListener('click', () => {
-        renderContent(currentLang === 'en' ? 'ru' : 'en');
-    });
-    document.getElementById('themeToggle').addEventListener('click', () => {
-        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
-    });
-
-    /* ---- re-check fade-in on resize ---- */
-    let rt;
-    window.addEventListener('resize', () => {
-        clearTimeout(rt);
-        rt = setTimeout(initFadeIn, 200);
-    }, { passive: true });
-
-    /* ---- hide loader when page fully loaded ---- */
-    if (document.readyState === 'complete') {
-        hideLoader();
+function downloadCard(){
+    var latest = latestRelease();
+    var body;
+    if (state.releasesLoading && !state.releases){
+        body = '<div class="skeleton"></div>';
+    } else if (latest){
+        var jars = (latest.assets || []).filter(function(a){ return /\.jar$/i.test(a.name); });
+        body = '<h3>' + L('Latest release','Последний релиз') + ': ' + esc(latest.tag) + '</h3>' +
+            '<div class="dl-meta">' + esc(fmtDate(latest.date)) + '</div><div class="btn-row">' +
+            (jars.length ? jars.map(function(a){
+                return '<a class="btn btn-primary" href="' + esc(a.url) + '" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16l-6-6h4V4h4v6h4l-6 6zm-6 2v2h12v-2H6z"/></svg>' + esc(a.name) + '</a>';
+            }).join('') : '<a class="btn btn-primary" href="' + esc(latest.url) + '" target="_blank" rel="noopener">' + L('Open release','Открыть релиз') + '</a>') +
+            '</div>';
     } else {
-        window.addEventListener('load', hideLoader);
-        /* safety fallback: never keep the loader longer than 6s */
-        setTimeout(hideLoader, 6000);
+        body = '<h3>' + L('Download','Скачать') + '</h3><div class="btn-row"><a class="btn btn-primary" href="' + URLS.releases + '" target="_blank" rel="noopener">' + L('All releases on GitHub','Все релизы на GitHub') + '</a></div>';
     }
+    return '<div class="dl-card">' + body +
+        '<div class="btn-row">' +
+        '<a class="btn btn-modrinth" href="' + URLS.modrinth + '" target="_blank" rel="noopener">Modrinth</a>' +
+        '<a class="btn btn-spigot" href="' + URLS.spigot + '" target="_blank" rel="noopener">SpigotMC</a>' +
+        '<a class="btn btn-github" href="' + URLS.github + '" target="_blank" rel="noopener">GitHub</a></div></div>';
+}
+function statsRow(){
+    var gh = totalGithubDownloads();
+    var mr = state.modrinthDownloads;
+    var total = (gh == null && mr == null) ? null : (gh || 0) + (mr || 0);
+    function box(v, label){ return '<div class="stat"><div class="stat-value">' + fmtNum(v) + '</div><div class="stat-label">' + label + '</div></div>'; }
+    return '<div class="stats">' + box(gh, 'GitHub') + box(mr, 'Modrinth') + box(total, L('Total','Всего')) + '</div>';
+}
+
+page('home','start','🏠','Home','Главная', function(){
+    return '<div class="hero">' +
+        '<a class="hero-chip" href="#/author"><img src="https://github.com/MrKronick.png?size=64" alt="" onerror="this.style.display=\'none\'">' + L('A plugin by','Плагин от') + ' <b>' + AUTHOR + '</b></a>' +
+        '<h1>CustomTPA</h1>' +
+        '<p class="lead">' + L(
+            'Modern teleport requests for Paper, Purpur, Folia, Spigot and Bukkit. One JAR, 75 languages, a clean GUI, chat buttons, Vault economy and full MiniMessage support. Written and maintained by ' + AUTHOR + '.',
+            'Современные запросы телепортации для Paper, Purpur, Folia, Spigot и Bukkit. Один JAR, 75 языков, удобное меню, кнопки в чате, экономика Vault и полная поддержка MiniMessage. Автор и разработчик — ' + AUTHOR + '.') + '</p>' +
+        '<div class="hero-actions"><a class="btn btn-primary" href="#/installation">' + L('Get started','Начать') + '</a>' +
+        '<a class="btn btn-purple" href="#/commands">' + L('Commands','Команды') + '</a>' +
+        '<a class="btn btn-ghost" href="#/releases">' + L('Releases','Релизы') + '</a></div>' +
+        '<div class="badges"><img src="https://img.shields.io/bstats/servers/32220?label=' + encodeURIComponent(L('Servers','Серверов')) + '&style=flat-square" alt="" loading="lazy">' +
+        '<img src="https://img.shields.io/bstats/players/32220?label=' + encodeURIComponent(L('Players','Игроков')) + '&style=flat-square" alt="" loading="lazy">' +
+        '<img src="https://img.shields.io/modrinth/dt/customtpa?label=' + encodeURIComponent(L('Downloads','Скачиваний')) + '&style=flat-square" alt="" loading="lazy"></div>' +
+        '</div>' +
+        '<div id="dlCardSlot">' + downloadCard() + '</div>' +
+        '<div id="statsSlot">' + statsRow() + '</div>' +
+        '<h2>' + L('Features','Возможности') + '</h2>' +
+        '<div class="grid">' + FEATURES.map(function(f){
+            return '<div class="card"><h4>' + f[0] + ' ' + esc(L(f[1], f[2])) + '</h4><p>' + esc(L(f[3], f[4])) + '</p></div>';
+        }).join('') + '</div>' +
+        '<h2>' + L('Explore the wiki','Разделы вики') + '</h2>' +
+        '<div class="grid">' + ['commands','config','permissions','languages','economy','releases'].map(function(id){
+            var p = byId(id);
+            return '<a class="card" href="#/' + id + '"><h4>' + p.icon + ' ' + esc(p.title[state.lang]) + '</h4><p>' + esc(pageBlurb(id)) + '</p></a>';
+        }).join('') + '</div>';
+});
+
+function pageBlurb(id){
+    var m = {
+        commands: L('Every command with aliases.','Все команды с алиасами.'),
+        config: L('All options of config.yml with defaults.','Все параметры config.yml и значения по умолчанию.'),
+        permissions: L('Permission nodes and their defaults.','Права и значения по умолчанию.'),
+        languages: L('75 languages and how to add your own.','75 языков и как добавить свой.'),
+        economy: L('Prices, refunds and Vault.','Цены, возврат денег и Vault.'),
+        releases: L('Every tag published on GitHub.','Все теги, опубликованные на GitHub.')
+    };
+    return m[id] || '';
+}
+
+page('installation','start','📥','Installation','Установка', function(){
+    return '<p class="lead">' + L('CustomTPA is a regular plugin: one JAR for every supported core.','CustomTPA — обычный плагин: один JAR для всех поддерживаемых ядер.') + '</p>' +
+        '<h2>' + L('Install','Установка') + '</h2><ol>' +
+        '<li>' + L('Download the latest JAR from the <a href="#/releases">releases page</a>, <a href="' + URLS.modrinth + '" target="_blank" rel="noopener">Modrinth</a> or <a href="' + URLS.spigot + '" target="_blank" rel="noopener">SpigotMC</a>.',
+                   'Скачайте последний JAR на <a href="#/releases">странице релизов</a>, <a href="' + URLS.modrinth + '" target="_blank" rel="noopener">Modrinth</a> или <a href="' + URLS.spigot + '" target="_blank" rel="noopener">SpigotMC</a>.') + '</li>' +
+        '<li>' + L('Put it into the ' + c('plugins') + ' folder of your server.','Поместите его в папку ' + c('plugins') + ' вашего сервера.') + '</li>' +
+        '<li>' + L('Start (or restart) the server. The plugin creates ' + c('plugins/CustomTPA/config.yml') + ' and the language files in ' + c('plugins/CustomTPA/lang/') + '.',
+                   'Запустите (или перезапустите) сервер. Плагин создаст ' + c('plugins/CustomTPA/config.yml') + ' и языковые файлы в ' + c('plugins/CustomTPA/lang/') + '.') + '</li>' +
+        '<li>' + L('Adjust ' + c('config.yml') + ' (see the <a href="#/config">configuration reference</a>).','Настройте ' + c('config.yml') + ' (см. <a href="#/config">справочник по конфигурации</a>).') + '</li>' +
+        '<li>' + L('Edit messages in ' + c('lang/messages_XX.yml') + ' if you want (see <a href="#/messages">Messages and colours</a>).','При желании измените сообщения в ' + c('lang/messages_XX.yml') + ' (см. <a href="#/messages">Сообщения и цвета</a>).') + '</li>' +
+        '<li>' + L('Run ' + c('/customtpa reload') + ' to apply changes without a restart.','Выполните ' + c('/customtpa reload') + ', чтобы применить изменения без перезапуска.') + '</li></ol>' +
+        '<h2>' + L('Updating','Обновление') + '</h2>' +
+        '<p>' + L('Replace the old JAR with the new one and restart the server.','Замените старый JAR новым и перезапустите сервер.') + '</p><ul>' +
+        '<li>' + L('Your ' + c('config.yml') + ' is not rewritten. Options that are missing in it use their defaults, so copy new options from the <a href="#/config">reference</a> when you need them.','Ваш ' + c('config.yml') + ' не перезаписывается. Отсутствующие опции работают со значениями по умолчанию, поэтому нужные новые опции копируйте из <a href="#/config">справочника</a>.') + '</li>' +
+        '<li>' + L('Language files keep your edits. New message keys are added automatically; set ' + c('lang-overwrite-on-update: true') + ' only if you want the bundled files back (old files are saved as ' + c('.bak') + ').','Языковые файлы сохраняют ваши правки. Новые ключи добавляются автоматически; включайте ' + c('lang-overwrite-on-update: true') + ', только если хотите вернуть встроенные файлы (старые сохраняются как ' + c('.bak') + ').') + '</li></ul>' +
+        note('note', L('Requirements','Требования'), '<p>' + L('Minecraft 1.21 or newer and Java 21 or newer. PlaceholderAPI, LuckPerms and Vault are optional.','Minecraft 1.21 или новее и Java 21 или новее. PlaceholderAPI, LuckPerms и Vault — необязательны.') + '</p>');
+});
+
+page('compatibility','start','🖥️','Compatibility','Совместимость', function(){
+    return '<p class="lead">' + L('One JAR works on every supported core. The plugin detects the server software on startup and picks the right scheduler.','Один JAR работает на всех поддерживаемых ядрах. Плагин сам определяет ядро при запуске и выбирает подходящий планировщик.') + '</p>' +
+        table([L('Core','Ядро'), L('Versions','Версии'), L('Status','Статус')], [
+            ['Paper','1.21+', L('Supported · tested on 1.21.11','Поддерживается · проверено на 1.21.11')],
+            ['Folia','1.21+', L('Supported · tested on 1.21.11','Поддерживается · проверено на 1.21.11')],
+            ['Purpur','1.21+', L('Supported','Поддерживается')],
+            ['Spigot','1.21+', L('Supported','Поддерживается')],
+            ['Bukkit','1.21+', L('Supported','Поддерживается')]
+        ]) +
+        note('ok', L('Tested','Проверено'), '<p>' + L('Tested on Minecraft <b>1.21.11</b> with <b>Paper</b> and <b>Folia</b>.','Проверено на Minecraft <b>1.21.11</b> с ядрами <b>Paper</b> и <b>Folia</b>.') + '</p>') +
+        '<h2>' + L('Folia','Folia') + '</h2>' +
+        '<p>' + L('Teleports, countdowns, messages and request expiry run on the correct region threads.','Телепорты, отсчёт, сообщения и истечение запросов выполняются в нужных потоках регионов.') + '</p>' +
+        note('warn', L('Vault on Folia','Vault на Folia'), '<p>' + L('Vault economy features are disabled on Folia. Requests are free there regardless of ' + c('tpa-cost') + ' and ' + c('tpahere-cost') + '.','Функции экономики Vault на Folia отключены. Запросы там бесплатны независимо от ' + c('tpa-cost') + ' и ' + c('tpahere-cost') + '.') + '</p>') +
+        '<h2>' + L('Optional plugins','Необязательные плагины') + '</h2><ul>' +
+        '<li><b>PlaceholderAPI</b> — ' + L('placeholders in messages and the ' + c('%tpa_*%') + ' expansion.','плейсхолдеры в сообщениях и расширение ' + c('%tpa_*%') + '.') + '</li>' +
+        '<li><b>LuckPerms</b> — ' + L('prefixes and suffixes via ' + c('%other_luckperms_prefix%') + '.','префиксы и суффиксы через ' + c('%other_luckperms_prefix%') + '.') + '</li>' +
+        '<li><b>Vault</b> — ' + L('paid requests.','платные запросы.') + '</li></ul>';
+});
+
+page('commands','usage','📋','Commands','Команды', function(){
+    var rows = [
+        ['/tpa <player>', L('Request to teleport to a player','Запрос на телепортацию к игроку'), '—'],
+        ['/tpahere <player>', L('Invite a player to teleport to you','Пригласить игрока к себе'), '/tpah'],
+        ['/tpaccept [player]', L('Accept a request, or list requests if no name is given','Принять запрос или показать список, если имя не указано'), '/tpyes'],
+        ['/tpadeny [player]', L('Deny a request, or list requests if no name is given','Отклонить запрос или показать список, если имя не указано'), '/tpno'],
+        ['/tpcancel', L('Cancel all your outgoing requests','Отменить все ваши исходящие запросы'), '—'],
+        ['/tpatoggle', L('Turn receiving requests on or off','Включить или выключить приём запросов'), '—'],
+        ['/tpaauto', L('Turn automatic acceptance on or off','Включить или выключить автопринятие'), '—'],
+        ['/tpa gui', L('Open the graphical request menu','Открыть графическое меню запросов'), '—'],
+        ['/tpastats', L('Show your sent / accepted / denied counters','Показать счётчики отправленных, принятых и отклонённых запросов'), '—'],
+        ['/tpaback', L('Return to the place before your last teleport','Вернуться на место до последнего телепорта'), '—'],
+        ['/tpaforce <player>', L('Teleport to a player without a request (admin)','Телепорт к игроку без запроса (администратор)'), '—'],
+        ['/customtpa reload', L('Reload the configuration (admin)','Перезагрузить конфигурацию (администратор)'), '/ctpa']
+    ];
+    return '<p class="lead">' + L('All commands of CustomTPA. Permissions are listed on the <a href="#/permissions">permissions page</a>.','Все команды CustomTPA. Права перечислены на <a href="#/permissions">странице прав</a>.') + '</p>' +
+        table([L('Command','Команда'), L('Description','Описание'), L('Alias','Алиас')], rows.map(function(r){ return ['<code>' + esc(r[0]) + '</code>', esc(r[1]), r[2] === '—' ? '—' : '<code>' + esc(r[2]) + '</code>']; })) +
+        '<h2>' + L('Good to know','Что важно знать') + '</h2><ul>' +
+        '<li>' + L(c('/tpaback') + ' works only when ' + c('tpa-back.enabled') + ' is true and the player has ' + c('customtpa.tpaback') + '.',c('/tpaback') + ' работает, только если ' + c('tpa-back.enabled') + ' включено и у игрока есть ' + c('customtpa.tpaback') + '.') + '</li>' +
+        '<li>' + L(c('/tpaforce') + ' needs ' + c('force-tpa.enabled: true') + ' and ' + c('customtpa.force') + '.',c('/tpaforce') + ' требует ' + c('force-tpa.enabled: true') + ' и права ' + c('customtpa.force') + '.') + '</li>' +
+        '<li>' + L('Player names must be written exactly; partial names are not matched.','Имена игроков нужно писать полностью; частичные совпадения не работают.') + '</li>' +
+        '<li>' + L('Players hidden by a vanish plugin are not shown in tab completion and cannot be targeted.','Игроки, скрытые плагином vanish, не показываются в автодополнении и не могут быть целью.') + '</li></ul>' +
+        '<p>' + L('You can change the text shown in ' + c('/help') + ' — see <a href="#/cmddesc">Command descriptions</a>.','Текст в ' + c('/help') + ' можно изменить — см. <a href="#/cmddesc">Описания команд</a>.') + '</p>';
+});
+
+page('features','usage','✨','Features guide','Руководство по функциям', function(){
+    return '<p class="lead">' + L('How the main features behave.','Как работают основные функции.') + '</p>' +
+        '<h2>' + L('Requests and buttons','Запросы и кнопки') + '</h2>' +
+        '<p>' + L('When a request is sent, the receiver gets clickable <b>[✔ Accept]</b> and <b>[✘ Deny]</b> buttons, and the sender gets <b>[✘ Cancel]</b>. Requests expire after ' + c('request-timeout') + ' seconds. A player can have only one request to the same target at a time.',
+                  'После отправки запроса получатель видит кликабельные кнопки <b>[✔ Принять]</b> и <b>[✘ Отклонить]</b>, а отправитель — <b>[✘ Отмена]</b>. Запросы истекают через ' + c('request-timeout') + ' секунд. К одному игроку можно отправить только один активный запрос.') + '</p>' +
+        '<h2>' + L('Teleport delay','Задержка телепорта') + '</h2>' +
+        '<p>' + L('After a request is accepted, the player who is being teleported waits ' + c('delay') + ' seconds. The countdown is shown in the action bar and any movement cancels it. Players with ' + c('customtpa.bypass.delay') + ' teleport instantly.',
+                  'После принятия запроса игрок, которого телепортируют, ждёт ' + c('delay') + ' секунд. Отсчёт показывается в action bar, любое движение отменяет телепорт. Игроки с правом ' + c('customtpa.bypass.delay') + ' телепортируются мгновенно.') + '</p>' +
+        '<h2>' + L('Auto-accept','Автопринятие') + '</h2>' +
+        '<p>' + L(c('/tpaauto') + ' accepts incoming ' + c('/tpa') + ' requests automatically. ' + c('/tpahere') + ' requests are accepted this way only when ' + c('auto-accept-tpahere') + ' is true, so nobody is pulled to another player without a choice. Auto-accept is switched off when the player leaves.',
+                  c('/tpaauto') + ' автоматически принимает входящие запросы ' + c('/tpa') + '. Запросы ' + c('/tpahere') + ' принимаются так только при ' + c('auto-accept-tpahere') + ': true, чтобы никого нельзя было притянуть к себе без выбора. При выходе игрока автопринятие выключается.') + '</p>' +
+        '<h2>TPA Back</h2>' +
+        '<p>' + L('With ' + c('tpa-back.enabled: true') + ' your location is saved after every successful teleport. ' + c('/tpaback') + ' takes you there, uses the normal teleport delay and respects the world filter. The saved location is removed after a successful return.',
+                  'При ' + c('tpa-back.enabled: true') + ' ваша позиция сохраняется после каждого успешного телепорта. ' + c('/tpaback') + ' возвращает вас туда, использует обычную задержку и учитывает фильтр миров. После успешного возврата позиция удаляется.') + '</p>' +
+        '<h2>Force TPA</h2>' +
+        '<p>' + L(c('/tpaforce <player>') + ' teleports an admin straight to a player. It needs ' + c('force-tpa.enabled: true') + ' and ' + c('customtpa.force') + '. With ' + c('force-tpa.notify-target: true') + ' the target is told about it.',
+                  c('/tpaforce <player>') + ' телепортирует администратора прямо к игроку. Нужны ' + c('force-tpa.enabled: true') + ' и право ' + c('customtpa.force') + '. При ' + c('force-tpa.notify-target: true') + ' цель получает уведомление.') + '</p>' +
+        '<h2>' + L('Limits','Ограничения') + '</h2>' +
+        '<p>' + L(c('cooldown') + ' sets seconds between two requests, ' + c('daily-limit') + ' limits requests per 24 hours (0 means no limit). The bypass permissions are listed on the <a href="#/permissions">permissions page</a>.',
+                  c('cooldown') + ' задаёт секунды между запросами, ' + c('daily-limit') + ' ограничивает число запросов за 24 часа (0 — без ограничений). Права на обход перечислены на <a href="#/permissions">странице прав</a>.') + '</p>' +
+        '<h2>' + L('Extras','Дополнительно') + '</h2><ul>' +
+        '<li><b>' + L('Warm welcome','Тёплый приём') + '</b> — ' + L('a message for new players on their first join (' + c('warm-welcome.enabled') + ').','сообщение новым игрокам при первом входе (' + c('warm-welcome.enabled') + ').') + '</li>' +
+        '<li><b>' + L('Visual effects','Визуальные эффекты') + '</b> — ' + L('particles when a teleport happens (' + c('teleport-effects') + ').','частицы при телепортации (' + c('teleport-effects') + ').') + '</li>' +
+        '<li><b>' + L('Sounds','Звуки') + '</b> — ' + L('countdown, request and menu sounds.','звуки отсчёта, запроса и меню.') + '</li>' +
+        '<li><b>' + L('Request log','Журнал запросов') + '</b> — ' + L('with ' + c('request-logging.enabled: true') + ' actions are written to ' + c('tpa-YYYY-MM-DD.log') + '. Files older than ' + c('max-log-days') + ' are deleted automatically.','при ' + c('request-logging.enabled: true') + ' действия пишутся в ' + c('tpa-ГГГГ-ММ-ДД.log') + '. Файлы старше ' + c('max-log-days') + ' удаляются автоматически.') + '</li>' +
+        '<li><b>' + L('Update checker','Проверка обновлений') + '</b> — ' + L('admins with ' + c('customtpa.reload') + ' are notified about new releases.','администраторы с правом ' + c('customtpa.reload') + ' получают уведомления о новых релизах.') + '</li></ul>';
+});
+
+page('gui','usage','🖼️','GUI menu','Меню GUI', function(){
+    return '<p class="lead">' + L('Open the menu with ' + c('/tpa gui') + ' (permission ' + c('tpa.gui') + ').','Откройте меню командой ' + c('/tpa gui') + ' (право ' + c('tpa.gui') + ').') + '</p>' +
+        '<h2>' + L('How it works','Как это работает') + '</h2><ol>' +
+        '<li>' + L('Incoming requests are shown as player heads. The menu grows from 27 to 54 slots when there are more requests.','Входящие запросы показываются головами игроков. Меню увеличивается с 27 до 54 слотов, если запросов больше.') + '</li>' +
+        '<li>' + L('Click a head to select the request. The selected head glows.','Нажмите на голову, чтобы выбрать запрос. Выбранная голова светится.') + '</li>' +
+        '<li>' + L('Use the buttons in the bottom row.','Используйте кнопки в нижнем ряду.') + '</li></ol>' +
+        table([L('Button','Кнопка'), L('Action','Действие'), L('Permission','Право')], [
+            ['🟩 ' + L('Accept','Принять'), L('Accepts the selected request','Принимает выбранный запрос'), '<code>tpa.accept</code>'],
+            ['🟥 ' + L('Deny','Отклонить'), L('Denies the selected request','Отклоняет выбранный запрос'), '<code>tpa.deny</code>'],
+            ['🕒 ' + L('Refresh','Обновить'), L('Reloads the list','Обновляет список'), '—'],
+            ['🚫 ' + L('Cancel','Отмена'), L('Shown only if you have outgoing requests; cancels them','Показывается, только если есть исходящие запросы; отменяет их'), '<code>tpa.cancel</code>']
+        ]) +
+        '<p>' + L('Items cannot be moved or dragged in the menu. All texts are translated per player; edit them in the language files (' + c('gui-title') + ', ' + c('accept-button-text') + ', ' + c('gui-selected') + ' and others).',
+                  'Предметы в меню нельзя перемещать или перетаскивать. Все тексты переводятся для каждого игрока; меняйте их в языковых файлах (' + c('gui-title') + ', ' + c('accept-button-text') + ', ' + c('gui-selected') + ' и др.).') + '</p>';
+});
+
+var CONFIG_ROWS = [
+    ['update-checker','true','Notify admins about new versions','Уведомлять администраторов о новых версиях'],
+    ['request-timeout','120','Seconds before a request expires','Секунд до истечения запроса'],
+    ['cooldown','10','Seconds between two requests (0 = off)','Секунд между запросами (0 — выключено)'],
+    ['delay','3','Teleport delay in seconds (0 = instant)','Задержка телепорта в секундах (0 — мгновенно)'],
+    ['countdown-sound','ENTITY_EXPERIENCE_ORB_PICKUP','Sound for every countdown second','Звук каждой секунды отсчёта'],
+    ['request-sound.enabled','true','Play a sound when a request arrives','Играть звук при получении запроса'],
+    ['request-sound.sound','BLOCK_NOTE_BLOCK_PLING','Sound of the incoming request','Звук входящего запроса'],
+    ['gui-open-sound','BLOCK_NOTE_BLOCK_PLING','Sound when the menu opens (empty = off)','Звук открытия меню (пусто — выключено)'],
+    ['daily-limit','0','Requests per 24 hours (0 = unlimited)','Запросов за 24 часа (0 — без лимита)'],
+    ['world-filter-mode','blacklist','blacklist or whitelist','blacklist или whitelist'],
+    ['world-filter-list','arena, event_world, minigame','Worlds for the filter. An empty list disables filtering','Миры для фильтра. Пустой список отключает фильтр'],
+    ['warm-welcome.enabled','false','Greet new players on first join','Приветствовать новых игроков при первом входе'],
+    ['teleport-effects.enabled','false','Spawn particles on teleport','Частицы при телепортации'],
+    ['teleport-effects.particle','PORTAL','Particle type (for example END_ROD, WITCH, ENCHANT)','Тип частиц (например END_ROD, WITCH, ENCHANT)'],
+    ['teleport-effects.count','30','Number of particles','Количество частиц'],
+    ['request-logging.enabled','false','Write requests to log files','Писать запросы в лог-файлы'],
+    ['request-logging.file','tpa.log','Base name of the log files','Базовое имя лог-файлов'],
+    ['max-log-days','7','Delete log files older than this many days','Удалять логи старше этого числа дней'],
+    ['tpa-back.enabled','false','Enable /tpaback','Включить /tpaback'],
+    ['force-tpa.enabled','false','Enable /tpaforce','Включить /tpaforce'],
+    ['force-tpa.notify-target','true','Tell the target about a forced teleport','Сообщать цели о принудительном телепорте'],
+    ['tpa-cost','0','Price of /tpa (Vault, 0 = free)','Цена /tpa (Vault, 0 — бесплатно)'],
+    ['tpahere-cost','0','Price of /tpahere (Vault, 0 = free)','Цена /tpahere (Vault, 0 — бесплатно)'],
+    ['refund-on-cancel','true','Return the payment on deny, cancel or expiry','Возвращать оплату при отказе, отмене и истечении'],
+    ['auto-accept-tpahere','false','Let /tpaauto accept /tpahere too','Разрешить /tpaauto принимать и /tpahere'],
+    ['lang-overwrite-on-update','false','Replace bundled language files on update (.bak is kept)','Заменять встроенные языковые файлы при обновлении (.bak сохраняется)'],
+    ['commands.<name>.description','—','Text shown in /help','Текст в /help'],
+    ['commands.<name>.usage','—','Usage line shown in /help','Строка использования в /help']
+];
+
+page('config','config','⚙️','Configuration','Конфигурация', function(){
+    return '<p class="lead">' + L('Every option of ' + c('plugins/CustomTPA/config.yml') + '. Apply changes with ' + c('/customtpa reload') + '.','Все параметры ' + c('plugins/CustomTPA/config.yml') + '. Применяйте изменения командой ' + c('/customtpa reload') + '.') + '</p>' +
+        table([L('Option','Параметр'), L('Default','По умолчанию'), L('Description','Описание')], CONFIG_ROWS.map(function(r){
+            return ['<code>' + esc(r[0]) + '</code>', r[1] === '—' ? '—' : '<code>' + esc(r[1]) + '</code>', esc(L(r[2], r[3]))];
+        })) +
+        '<h2>' + L('Sound and particle names','Названия звуков и частиц') + '</h2>' +
+        '<p>' + L('Sounds accept enum-style names such as ' + c('BLOCK_NOTE_BLOCK_PLING') + ' and namespaced keys such as ' + c('minecraft:block.note_block.pling') + '. Names work across Minecraft versions; an invalid name is reported in the console.',
+                  'Для звуков подходят имена вида ' + c('BLOCK_NOTE_BLOCK_PLING') + ' и ключи вида ' + c('minecraft:block.note_block.pling') + '. Названия работают в разных версиях Minecraft; неверное имя будет показано в консоли.') + '</p>' +
+        '<h2>' + L('Example','Пример') + '</h2>' +
+        pre('request-timeout: 120\ncooldown: 10\ndelay: 3\ncountdown-sound: "ENTITY_EXPERIENCE_ORB_PICKUP"\nrequest-sound:\n  enabled: true\n  sound: "BLOCK_NOTE_BLOCK_PLING"\ndaily-limit: 0\nworld-filter-mode: "blacklist"\nworld-filter-list:\n  - "arena"\n  - "minigame"\ntpa-back:\n  enabled: true\nforce-tpa:\n  enabled: true\n  notify-target: true\nrefund-on-cancel: true\nauto-accept-tpahere: false');
+});
+
+page('messages','config','🎨','Messages and colours','Сообщения и цвета', function(){
+    return '<p class="lead">' + L('All texts live in ' + c('plugins/CustomTPA/lang/messages_XX.yml') + '. Edit them freely and run ' + c('/customtpa reload') + '.','Все тексты находятся в ' + c('plugins/CustomTPA/lang/messages_XX.yml') + '. Меняйте их свободно и выполните ' + c('/customtpa reload') + '.') + '</p>' +
+        '<h2>' + L('Colour formats','Форматы цветов') + '</h2>' +
+        table([L('Format','Формат'), L('Example','Пример')], [
+            ['MiniMessage', '<code>&lt;gold&gt;</code>, <code>&lt;gradient:#ffaa00:#b366ff&gt;…&lt;/gradient&gt;</code>, <code>&lt;rainbow&gt;</code>'],
+            ['HEX (MiniMessage)', '<code>&lt;#ffaa00&gt;</code>, <code>&lt;color:#ffaa00&gt;</code>'],
+            [L('Legacy with &amp;','Классический с &amp;'), '<code>&amp;a</code>, <code>&amp;l</code>, <code>&amp;r</code>'],
+            ['HEX (&amp;#)', '<code>&amp;#ffaa00</code>'],
+            [L('Legacy with §','Классический с §'), '<code>§a</code>, <code>§x§f§f§a§a§0§0</code>']
+        ]) +
+        '<p>' + L('Formats can be mixed in one message.','Форматы можно смешивать в одном сообщении.') + '</p>' +
+        '<h2>' + L('Example','Пример') + '</h2>' +
+        pre('prefix: "<color:#ffaa00>[TPA]</color> "\ngui-title: "<gradient:#ffaa00:#b366ff>Teleport Requests</gradient>"\nrequest-sent: "<gray>Request sent to <reset>%other_luckperms_prefix%<white>%other_name%</white>"') +
+        '<p>' + L('Available placeholders are listed on the <a href="#/placeholders">placeholders page</a>.','Доступные плейсхолдеры перечислены на <a href="#/placeholders">странице плейсхолдеров</a>.') + '</p>' +
+        note('note', L('Safe by design','Безопасно по умолчанию'), '<p>' + L('Values taken from other players (names, PlaceholderAPI values) are inserted as plain text, so MiniMessage tags inside them are never executed. Legacy colour codes in such values, for example in a LuckPerms prefix, still work.',
+            'Значения, полученные от других игроков (ники, значения PlaceholderAPI), вставляются как обычный текст, поэтому теги MiniMessage внутри них не выполняются. Классические цветовые коды в таких значениях, например в префиксе LuckPerms, продолжают работать.') + '</p>') +
+        '<h2>' + L('When the plugin is updated','При обновлении плагина') + '</h2>' +
+        '<p>' + L('Your edits are kept. New keys are added to existing files, and if a key is missing in a language the English text is used.','Ваши правки сохраняются. Новые ключи добавляются в существующие файлы, а если ключа нет в языке, используется английский текст.') + '</p>';
+});
+
+page('languages','config','🌍','Languages','Языки', function(){
+    return '<p class="lead">' + L('CustomTPA speaks 75 languages and picks the right one from the client language of every player.','CustomTPA поддерживает 75 языков и выбирает нужный по языку клиента каждого игрока.') + '</p>' +
+        note('ok', L('New in 2.4.0','Новое в 2.4.0'), '<p>' + L('Amharic, Kurdish, Pashto, Tajik and Kyrgyz.','Амхарский, курдский, пушту, таджикский и киргизский.') + '</p>') +
+        '<div class="lang-grid">' + LANGUAGES.map(function(l){ return '<span class="lang-item' + (l[2] ? ' new' : '') + '">' + l[0] + ' ' + esc(l[1]) + '</span>'; }).join('') + '</div>' +
+        '<h2>' + L('Add your own language','Добавить свой язык') + '</h2><ol>' +
+        '<li>' + L('Copy ' + c('messages.yml') + ' (English) in the ' + c('lang') + ' folder.','Скопируйте ' + c('messages.yml') + ' (английский) в папке ' + c('lang') + '.') + '</li>' +
+        '<li>' + L('Rename it to ' + c('messages_XX.yml') + ', for example ' + c('messages_de.yml') + ' or ' + c('messages_pt_br.yml') + '.','Переименуйте в ' + c('messages_XX.yml') + ', например ' + c('messages_de.yml') + ' или ' + c('messages_pt_br.yml') + '.') + '</li>' +
+        '<li>' + L('Translate the values and run ' + c('/customtpa reload') + '.','Переведите значения и выполните ' + c('/customtpa reload') + '.') + '</li></ol>' +
+        '<h2>' + L('How the language is chosen','Как выбирается язык') + '</h2><ul>' +
+        '<li>' + L('The full locale is tried first (' + c('pt_br') + '), then the short one (' + c('pt') + ').','Сначала ищется полная локаль (' + c('pt_br') + '), затем короткая (' + c('pt') + ').') + '</li>' +
+        '<li>' + L('If nothing matches, or a message key is missing, English is used.','Если совпадений нет или ключа не хватает, используется английский.') + '</li></ul>';
+});
+
+page('worlds','config','🗺','World filter','Фильтр миров', function(){
+    return '<p class="lead">' + L('Control where teleport requests are allowed.','Управляйте тем, где разрешены запросы телепортации.') + '</p>' +
+        table([L('Mode','Режим'), L('Meaning','Значение')], [
+            ['<code>blacklist</code>', L('The listed worlds are blocked, all others are allowed','Перечисленные миры запрещены, остальные разрешены')],
+            ['<code>whitelist</code>', L('Only the listed worlds are allowed','Разрешены только перечисленные миры')]
+        ]) +
+        pre('world-filter-mode: "blacklist"\nworld-filter-list:\n  - "arena"\n  - "event_world"\n  - "minigame"') +
+        '<h2>' + L('Rules','Правила') + '</h2><ul>' +
+        '<li>' + L('The sender’s world and the target’s world are both checked.','Проверяются мир отправителя и мир цели.') + '</li>' +
+        '<li>' + L('The filter is checked when the request is sent <b>and again when the teleport happens</b>, so moving to a blocked world after sending does not help. ' + c('/tpaback') + ' follows the same rules.','Фильтр проверяется при отправке запроса <b>и ещё раз в момент телепорта</b>, поэтому переход в запрещённый мир после отправки не поможет. ' + c('/tpaback') + ' подчиняется тем же правилам.') + '</li>' +
+        '<li>' + L('An empty list disables filtering in both modes.','Пустой список отключает фильтрацию в обоих режимах.') + '</li>' +
+        '<li>' + L('World names are not case sensitive.','Регистр в названиях миров не важен.') + '</li>' +
+        '<li>' + L('Players with ' + c('customtpa.bypass.blacklist') + ' ignore the filter.','Игроки с ' + c('customtpa.bypass.blacklist') + ' игнорируют фильтр.') + '</li></ul>';
+});
+
+page('economy','config','💰','Vault economy','Экономика Vault', function(){
+    return '<p class="lead">' + L('Charge players for sending requests. Requires Vault and an economy plugin.','Берите плату за отправку запросов. Нужны Vault и плагин экономики.') + '</p>' +
+        pre('tpa-cost: 10\ntpahere-cost: 5\nrefund-on-cancel: true') +
+        '<h2>' + L('How it works','Как это работает') + '</h2><ul>' +
+        '<li>' + L('The price is taken <b>after</b> all other checks (cooldown, limits, world filter, duplicate request) have passed.','Деньги списываются <b>после</b> прохождения всех остальных проверок (кулдаун, лимиты, фильтр миров, дубликат запроса).') + '</li>' +
+        '<li>' + L('The request is sent only if the payment really succeeded.','Запрос отправляется, только если оплата действительно прошла.') + '</li>' +
+        '<li>' + L('With ' + c('refund-on-cancel: true') + ' the money is returned when the request is denied, cancelled, expires, or when the receiver leaves.','При ' + c('refund-on-cancel: true') + ' деньги возвращаются, если запрос отклонён, отменён, истёк или получатель вышел.') + '</li>' +
+        '<li>' + L('Accepted requests are not refunded.','За принятые запросы деньги не возвращаются.') + '</li>' +
+        '<li>' + L('Players with ' + c('customtpa.bypass.cost') + ' do not pay.','Игроки с ' + c('customtpa.bypass.cost') + ' не платят.') + '</li></ul>' +
+        note('warn', L('Folia','Folia'), '<p>' + L('Vault economy features are not available on Folia.','Функции экономики Vault на Folia недоступны.') + '</p>');
+});
+
+page('cmddesc','config','🏷️','Command descriptions','Описания команд', function(){
+    return '<p class="lead">' + L('Change the text shown for every command in ' + c('/help') + ' to fit your server.','Меняйте текст каждой команды в ' + c('/help') + ' под свой сервер.') + '</p>' +
+        pre('commands:\n  tpa:\n    description: "&7Ask to teleport to another player"\n    usage: "/<command> <player>"\n  tpaback:\n    description: "&aReturn to where you were"') +
+        '<ul>' +
+        '<li>' + L('Colour codes with ' + c('&') + ' are supported.','Поддерживаются цветовые коды с ' + c('&') + '.') + '</li>' +
+        '<li>' + L('Remove a line to keep the built-in text.','Удалите строку, чтобы вернуть встроенный текст.') + '</li>' +
+        '<li>' + L('Commands: ' + c('tpa') + ', ' + c('tpahere') + ', ' + c('tpaccept') + ', ' + c('tpadeny') + ', ' + c('tpcancel') + ', ' + c('tpatoggle') + ', ' + c('customtpa') + ', ' + c('tpaauto') + ', ' + c('tpastats') + ', ' + c('tpaback') + ', ' + c('tpaforce') + '.',
+                   'Команды: ' + c('tpa') + ', ' + c('tpahere') + ', ' + c('tpaccept') + ', ' + c('tpadeny') + ', ' + c('tpcancel') + ', ' + c('tpatoggle') + ', ' + c('customtpa') + ', ' + c('tpaauto') + ', ' + c('tpastats') + ', ' + c('tpaback') + ', ' + c('tpaforce') + '.') + '</li>' +
+        '<li>' + L('Aliases are fixed and cannot be changed in config.yml.','Алиасы заданы жёстко и не меняются в config.yml.') + '</li></ul>' +
+        note('warn', L('When changes appear','Когда изменения вступают в силу'), '<p>' + L('Texts are applied when the server starts. After ' + c('/customtpa reload') + ' they show up in ' + c('/help') + ' only after the next restart. Descriptions are the same for every player.','Тексты применяются при запуске сервера. После ' + c('/customtpa reload') + ' они появятся в ' + c('/help') + ' только после следующего перезапуска. Описания одинаковы для всех игроков.') + '</p>') +
+        '<p>' + L('Existing ' + c('config.yml') + ' files do not get the new section automatically — copy the ' + c('commands') + ' block from the default config of the new version.','В существующих файлах ' + c('config.yml') + ' новый раздел сам не появляется — скопируйте блок ' + c('commands') + ' из конфига по умолчанию новой версии.') + '</p>';
+});
+
+page('permissions','ref','🛡','Permissions','Права', function(){
+    var rows = [
+        ['tpa.tpa','true',L('Use /tpa','Использовать /tpa')],
+        ['tpa.tpahere','true',L('Use /tpahere','Использовать /tpahere')],
+        ['tpa.accept','true',L('Accept requests (command and menu)','Принимать запросы (команда и меню)')],
+        ['tpa.deny','true',L('Deny requests (command and menu)','Отклонять запросы (команда и меню)')],
+        ['tpa.cancel','true',L('Cancel requests (command and menu)','Отменять запросы (команда и меню)')],
+        ['tpa.toggle','true',L('Use /tpatoggle','Использовать /tpatoggle')],
+        ['tpa.auto','true',L('Use /tpaauto','Использовать /tpaauto')],
+        ['tpa.gui','true',L('Open the request menu','Открывать меню запросов')],
+        ['customtpa.tpaback','true',L('Use /tpaback','Использовать /tpaback')],
+        ['customtpa.reload','op',L('Use /customtpa reload and get update notices','Использовать /customtpa reload и получать уведомления об обновлениях')],
+        ['customtpa.force','op',L('Use /tpaforce','Использовать /tpaforce')],
+        ['customtpa.bypass.delay','op',L('Skip the teleport delay','Пропускать задержку телепорта')],
+        ['customtpa.bypass.cooldown','op',L('Skip the request cooldown','Пропускать кулдаун запросов')],
+        ['customtpa.bypass.blacklist','op',L('Ignore the world filter','Игнорировать фильтр миров')],
+        ['customtpa.bypass.limit','op',L('Ignore the daily limit','Игнорировать дневной лимит')],
+        ['customtpa.bypass.cost','false',L('Skip the Vault payment','Не платить через Vault')]
+    ];
+    return '<p class="lead">' + L('Grant these nodes with any permissions plugin, for example LuckPerms.','Выдавайте эти права любым плагином прав, например LuckPerms.') + '</p>' +
+        table([L('Permission','Право'), L('Default','По умолчанию'), L('Description','Описание')], rows.map(function(r){ return ['<code>' + r[0] + '</code>', '<code>' + r[1] + '</code>', esc(r[2])]; })) +
+        '<p>' + L('The delay bypass is checked on the player who is being teleported.','Обход задержки проверяется у игрока, которого телепортируют.') + '</p>';
+});
+
+page('placeholders','ref','🔄','Placeholders','Плейсхолдеры', function(){
+    return '<h2>PlaceholderAPI</h2>' +
+        '<p>' + L('Available when PlaceholderAPI is installed:','Доступны, если установлен PlaceholderAPI:') + '</p>' +
+        table([L('Placeholder','Плейсхолдер'), L('Result','Результат')], [
+            ['<code>%tpa_incoming%</code>', L('Number of incoming requests','Число входящих запросов')],
+            ['<code>%tpa_has_incoming%</code>', 'yes / no'],
+            ['<code>%tpa_outgoing%</code>', L('yes / no — you have an outgoing request','yes / no — есть исходящий запрос')],
+            ['<code>%tpa_sent%</code>', L('Requests sent','Отправлено запросов')],
+            ['<code>%tpa_accepted%</code>', L('Requests accepted','Принято запросов')],
+            ['<code>%tpa_denied%</code>', L('Requests denied','Отклонено запросов')]
+        ]) +
+        '<h2>' + L('Inside messages','В сообщениях') + '</h2>' +
+        table([L('Placeholder','Плейсхолдер'), L('Meaning','Значение')], [
+            ['<code>%other_name%</code>', L('Name of the other player','Ник второго игрока')],
+            ['<code>%other_&lt;placeholder&gt;</code>', L('Any PlaceholderAPI value evaluated for the other player, for example <code>%other_luckperms_prefix%</code>','Любое значение PlaceholderAPI для второго игрока, например <code>%other_luckperms_prefix%</code>')],
+            ['<code>%seconds%</code>', L('Seconds (delay, cooldown, request lifetime)','Секунды (задержка, кулдаун, время жизни запроса)')],
+            ['<code>%cost%</code>', L('Price, refund or missing amount','Цена, возврат или недостающая сумма')],
+            ['<code>%sent%</code> <code>%accepted%</code> <code>%denied%</code>', L('Counters in /tpastats','Счётчики в /tpastats')],
+            ['<code>%player%</code>', L('Player name in "request not found" and Force TPA messages','Ник игрока в сообщениях «запрос не найден» и Force TPA')]
+        ]);
+});
+
+page('releases','project','🏷️','Releases and tags','Релизы и теги', function(){
+    var head = '<p class="lead">' + L('Every tag published on GitHub, with its changelog and downloads. The list is loaded live from GitHub.','Все теги, опубликованные на GitHub, с их списком изменений и загрузками. Список загружается напрямую из GitHub.') + '</p>' +
+        '<div class="btn-row"><a class="btn btn-github" href="' + URLS.releases + '" target="_blank" rel="noopener">' + L('Releases on GitHub','Релизы на GitHub') + '</a>' +
+        '<a class="btn btn-ghost" href="' + URLS.tags + '" target="_blank" rel="noopener">' + L('All tags','Все теги') + '</a></div>';
+    if (state.releasesLoading && !state.releases){ return head + '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>'; }
+    if (!state.releases || !state.releases.length){
+        return head + note('warn', L('Could not load the list','Не удалось загрузить список'), '<p>' + L('GitHub did not answer (the API limit may be reached). Open the list directly:','GitHub не ответил (возможно, исчерпан лимит API). Откройте список напрямую:') +
+            ' <a href="' + URLS.releases + '" target="_blank" rel="noopener">' + URLS.releases + '</a></p>');
+    }
+    var latest = latestRelease();
+    return head + '<p>' + L('Tags found','Найдено тегов') + ': <b>' + state.releases.length + '</b></p>' + state.releases.map(function(r){
+        var isLatest = latest && latest.tag === r.tag;
+        var tags = (isLatest ? '<span class="tag latest">' + L('latest','последний') + '</span>' : '') +
+                   (r.prerelease ? '<span class="tag pre">' + L('pre-release','пре-релиз') + '</span>' : '') +
+                   (r.noRelease ? '<span class="tag nor">' + L('tag only','только тег') + '</span>' : '');
+        var assets = (r.assets || []).map(function(a){
+            return '<a class="asset" href="' + esc(a.url) + '" rel="noopener">⬇ ' + esc(a.name) + ' <span>' + fmtNum(a.downloads) + '</span></a>';
+        }).join('');
+        return '<article class="release' + (isLatest ? ' is-latest' : '') + '" id="rel-' + esc(r.tag) + '">' +
+            '<div class="release-head"><h3>' + esc(r.tag) + '</h3>' + tags + '<span class="release-date">' + esc(fmtDate(r.date)) + '</span>' +
+            '<a style="margin-left:auto" href="' + esc(r.url) + '" target="_blank" rel="noopener">GitHub ↗</a></div>' +
+            (r.name && r.name !== r.tag ? '<div class="dl-meta">' + esc(r.name) + '</div>' : '') +
+            (r.body ? '<div class="release-body">' + md(r.body) + '</div>' : '') +
+            (assets ? '<div class="assets">' + assets + '</div>' : '') + '</article>';
+    }).join('');
+});
+
+page('faq','project','❓','FAQ','Вопросы и ответы', function(){
+    var items = [
+        [L('/tpaback says it is disabled or I have no permission','/tpaback пишет, что отключён или нет прав'),
+         L('Set ' + c('tpa-back.enabled: true') + ' in ' + c('config.yml') + ' and give the player ' + c('customtpa.tpaback') + '. The location is saved only after a successful teleport.','Включите ' + c('tpa-back.enabled: true') + ' в ' + c('config.yml') + ' и выдайте игроку ' + c('customtpa.tpaback') + '. Позиция сохраняется только после успешного телепорта.')],
+        [L('/tpaforce does nothing','/tpaforce не работает'),
+         L('It needs ' + c('force-tpa.enabled: true') + ' and the ' + c('customtpa.force') + ' permission, and the target must be online and visible to you.','Нужны ' + c('force-tpa.enabled: true') + ' и право ' + c('customtpa.force') + ', а цель должна быть в сети и видна вам.')],
+        [L('Requests are free on my Folia server','На моём Folia-сервере запросы бесплатны'),
+         L('Vault economy features are not available on Folia, so prices are ignored there.','Функции Vault на Folia недоступны, поэтому цены там игнорируются.')],
+        [L('Why was my teleport cancelled?','Почему мой телепорт отменился?'),
+         L('Moving during the countdown cancels it. Players with ' + c('customtpa.bypass.delay') + ' teleport instantly.','Движение во время отсчёта отменяет телепорт. Игроки с ' + c('customtpa.bypass.delay') + ' телепортируются мгновенно.')],
+        [L('Players with auto-accept were not pulled by /tpahere','Игроков с автопринятием не притягивает /tpahere'),
+         L('That is intended. Set ' + c('auto-accept-tpahere: true') + ' if you want auto-accept to cover /tpahere too.','Так задумано. Включите ' + c('auto-accept-tpahere: true') + ', если автопринятие должно работать и для /tpahere.')],
+        [L('My command descriptions did not change','Описания команд не изменились'),
+         L('Descriptions are applied at server start. Restart the server after editing the ' + c('commands') + ' section.','Описания применяются при запуске сервера. Перезапустите сервер после правки раздела ' + c('commands') + '.')],
+        [L('Part of the text is in English for my language','Часть текста на моём языке — английская'),
+         L('If a key is missing in a language file, the English text is used. Add the key to your file to translate it.','Если ключа нет в языковом файле, используется английский текст. Добавьте ключ в свой файл, чтобы перевести его.')],
+        [L('I edited a language file — will an update erase it?','Я изменил языковой файл — обновление его сотрёт?'),
+         L('No. Updates only add new keys. Files are replaced only with ' + c('lang-overwrite-on-update: true') + ', and the old ones are saved as ' + c('.bak') + '.','Нет. Обновления только добавляют новые ключи. Файлы заменяются лишь при ' + c('lang-overwrite-on-update: true') + ', а старые сохраняются как ' + c('.bak') + '.')],
+        [L('Where do I report a bug?','Куда сообщить об ошибке?'),
+         L('Open an issue on <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub</a> or write to ' + AUTHOR + ' on Discord (' + c('mrkronick') + ').','Создайте issue на <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub</a> или напишите ' + AUTHOR + ' в Discord (' + c('mrkronick') + ').')]
+    ];
+    return '<p class="lead">' + L('Quick answers to common questions.','Короткие ответы на частые вопросы.') + '</p>' +
+        items.map(function(i){ return '<details><summary>' + i[0] + '</summary><div class="d-body"><p>' + i[1] + '</p></div></details>'; }).join('');
+});
+
+page('author','project','👤','About the author','Об авторе', function(){
+    return '<div class="author-card"><img src="https://github.com/MrKronick.png?size=240" alt="' + AUTHOR + '" onerror="this.style.display=\'none\'">' +
+        '<div><h2>' + AUTHOR + '</h2>' +
+        '<p><b>' + L('Author and maintainer of CustomTPA','Автор и разработчик CustomTPA') + '</b></p>' +
+        '<p>' + L('This plugin and this wiki are created and maintained by ' + AUTHOR + '.','Этот плагин и эта вики созданы и поддерживаются ' + AUTHOR + '.') + '</p>' +
+        '<div class="btn-row"><a class="btn btn-github" href="' + URLS.author + '" target="_blank" rel="noopener">GitHub</a>' +
+        '<a class="btn btn-modrinth" href="' + URLS.modrinth + '" target="_blank" rel="noopener">Modrinth</a>' +
+        '<a class="btn btn-spigot" href="' + URLS.spigot + '" target="_blank" rel="noopener">SpigotMC</a></div></div></div>' +
+        '<h2>' + L('Contact','Связь') + '</h2><ul>' +
+        '<li>Discord: <code>mrkronick</code></li>' +
+        '<li>' + L('Bug reports and ideas:','Ошибки и идеи:') + ' <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub Issues</a></li></ul>' +
+        '<h2>' + L('Project','Проект') + '</h2>' +
+        table([L('Item','Пункт'), L('Value','Значение')], [
+            [L('Source code','Исходный код'), '<a href="' + URLS.github + '" target="_blank" rel="noopener">github.com/' + REPO + '</a>'],
+            [L('License','Лицензия'), 'GNU GPL v3.0'],
+            [L('Statistics','Статистика'), '<a href="' + URLS.bstats + '" target="_blank" rel="noopener">bStats</a>'],
+            [L('Package','Пакет'), '<code>ru.mcplugins.tpa</code>']
+        ]) +
+        '<p>' + L('Thank you to everyone who downloads, tests and supports CustomTPA. Your feedback shapes every release.','Спасибо всем, кто скачивает, тестирует и поддерживает CustomTPA. Ваши отзывы влияют на каждый релиз.') + '</p>';
+});
+
+/* ---------- Helpers over pages ---------- */
+function byId(id){ for (var i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return PAGES[i]; return null; }
+function pageIndex(id){ for (var i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return i; return 0; }
+function groupTitle(g){ for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === g) return L(GROUPS[i][1], GROUPS[i][2]); return ''; }
+
+/* ---------- Releases ---------- */
+function semverKey(tag){
+    var nums = String(tag).replace(/^[^0-9]*/, '').split(/[.\-+_]/).map(function(x){ return parseInt(x, 10); });
+    return nums.map(function(n){ return isNaN(n) ? 0 : n; });
+}
+function cmpTags(a, b){
+    var x = semverKey(a.tag), y = semverKey(b.tag), n = Math.max(x.length, y.length);
+    for (var i = 0; i < n; i++){ var d = (y[i] || 0) - (x[i] || 0); if (d) return d; }
+    return 0;
+}
+function latestRelease(){
+    if (!state.releases) return null;
+    for (var i = 0; i < state.releases.length; i++){
+        var r = state.releases[i];
+        if (!r.noRelease && !r.prerelease) return r;
+    }
+    return null;
+}
+function totalGithubDownloads(){
+    if (!state.releases) return null;
+    var t = 0;
+    state.releases.forEach(function(r){ (r.assets || []).forEach(function(a){ t += (a.downloads || 0); }); });
+    return t;
+}
+function normalizeReleases(releases, tags){
+    var map = {};
+    (releases || []).forEach(function(r){
+        if (r.draft) return;
+        map[r.tag_name] = {
+            tag: r.tag_name, name: r.name || r.tag_name, date: r.published_at || r.created_at, body: r.body || '',
+            prerelease: !!r.prerelease, url: r.html_url, noRelease: false,
+            assets: (r.assets || []).map(function(a){ return { name:a.name, url:a.browser_download_url, downloads:a.download_count || 0 }; })
+        };
+    });
+    (tags || []).forEach(function(t){
+        if (!map[t.name]){
+            map[t.name] = { tag:t.name, name:t.name, date:null, body:'', prerelease:false, url:URLS.github + '/releases/tag/' + encodeURIComponent(t.name), noRelease:true, assets:[] };
+        }
+    });
+    var list = Object.keys(map).map(function(k){ return map[k]; });
+    list.sort(cmpTags);
+    return list;
+}
+function fetchJson(url){
+    return fetch(url, { headers:{ 'Accept':'application/vnd.github+json' } }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+    });
+}
+function loadReleases(){
+    var cached = null;
+    try{ cached = JSON.parse(load(CACHE_KEY) || 'null'); }catch(e){ cached = null; }
+    if (cached && cached.data){
+        state.releases = cached.data;
+        if (Date.now() - cached.t < CACHE_MS){ state.releasesLoading = false; refreshDynamic(); return; }
+    }
+    Promise.all([
+        fetchJson('https://api.github.com/repos/' + REPO + '/releases?per_page=100'),
+        fetchJson('https://api.github.com/repos/' + REPO + '/tags?per_page=100').catch(function(){ return []; })
+    ]).then(function(res){
+        state.releases = normalizeReleases(res[0], res[1]);
+        state.releasesError = false;
+        store(CACHE_KEY, JSON.stringify({ t: Date.now(), data: state.releases }));
+    }).catch(function(){
+        state.releasesError = true;
+    }).then(function(){
+        state.releasesLoading = false;
+        refreshDynamic();
+    });
+}
+function loadModrinth(){
+    fetch('https://api.modrinth.com/v2/project/customtpa').then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+    }).then(function(p){
+        if (typeof p.downloads === 'number'){ state.modrinthDownloads = p.downloads; refreshDynamic(); }
+    }).catch(function(){});
+}
+function refreshDynamic(){
+    if (state.page === 'releases'){ renderPage(true); return; }
+    var dl = document.getElementById('dlCardSlot'), st = document.getElementById('statsSlot');
+    if (dl) dl.innerHTML = downloadCard();
+    if (st) st.innerHTML = statsRow();
+    searchIndex = null;
+}
+
+/* ---------- Rendering ---------- */
+var searchIndex = null;
+
+function renderSidebar(){
+    var html = '';
+    GROUPS.forEach(function(g){
+        var items = PAGES.filter(function(p){ return p.group === g[0]; });
+        html += '<div class="nav-group"><div class="nav-title">' + esc(L(g[1], g[2])) + '</div>' + items.map(function(p){
+            return '<a class="nav-link' + (p.id === state.page ? ' active' : '') + '" href="#/' + p.id + '"><span class="n-ico">' + p.icon + '</span>' + esc(p.title[state.lang]) +
+                (p.id === 'languages' ? '<span class="n-badge">NEW</span>' : '') + '</a>';
+        }).join('') + '</div>';
+    });
+    html += '<div class="sidebar-author">' + L('Created and maintained by','Создано и поддерживается') + ' <b>' + AUTHOR + '</b><br><a href="#/author">' + L('About the author','Об авторе') + '</a></div>';
+    document.getElementById('sidebar').innerHTML = html;
+}
+
+function buildToc(){
+    var toc = document.getElementById('toc');
+    var heads = document.querySelectorAll('#main .page > h2');
+    if (!heads.length){ toc.innerHTML = ''; return; }
+    var html = '<div class="toc-title">' + L('On this page','На этой странице') + '</div>';
+    Array.prototype.forEach.call(heads, function(h, i){
+        h.id = 'sec-' + i;
+        html += '<a data-target="sec-' + i + '">' + h.textContent + '</a>';
+    });
+    toc.innerHTML = html;
+}
+
+function renderPage(keepScroll){
+    var p = byId(state.page) || byId('home');
+    var y = window.scrollY;
+    var idx = pageIndex(p.id);
+    var prev = PAGES[idx - 1], next = PAGES[idx + 1];
+    var html = '<div class="page"><div class="crumbs">' + esc(groupTitle(p.group)) + '</div>' +
+        (p.id === 'home' ? '' : '<h1>' + p.icon + ' ' + esc(p.title[state.lang]) + '</h1>') +
+        p.render() +
+        '<div class="pager">' +
+        (prev ? '<a href="#/' + prev.id + '"><small>← ' + L('Previous','Назад') + '</small><b>' + esc(prev.title[state.lang]) + '</b></a>' : '<span></span>') +
+        (next ? '<a class="next" href="#/' + next.id + '"><small>' + L('Next','Далее') + ' →</small><b>' + esc(next.title[state.lang]) + '</b></a>' : '') +
+        '</div></div>';
+    document.getElementById('main').innerHTML = html;
+    document.title = (p.id === 'home' ? '' : p.title[state.lang] + ' — ') + 'CustomTPA Wiki';
+    renderSidebar();
+    buildToc();
+    if (keepScroll === true) window.scrollTo(0, y); else if (!location.hash.match(/#\/[^/]+\/.+/)) window.scrollTo(0, 0);
+}
+
+function renderChrome(){
+    document.documentElement.setAttribute('lang', state.lang);
+    document.getElementById('searchInput').placeholder = L('Search the wiki…','Поиск по вики…');
+    document.getElementById('brandBy').innerHTML = L('by ','от ') + '<b>' + AUTHOR + '</b>';
+    document.getElementById('loaderText').textContent = L('Loading...','Загрузка...');
+    var lb = document.getElementById('langToggle');
+    lb.textContent = state.lang === 'en' ? '🇷🇺 Русский' : '🇬🇧 English';
+    lb.setAttribute('aria-label', state.lang === 'en' ? 'Переключить на русский' : 'Switch to English');
+    document.getElementById('footer').innerHTML =
+        '<p>© 2026 <b>' + AUTHOR + '</b>. ' + L('Created, written and maintained by ','Создано, написано и поддерживается ') + '<a href="' + URLS.author + '" target="_blank" rel="noopener">' + AUTHOR + '</a>. ' + L('Licensed under GPLv3.','Лицензия GPLv3.') + '</p>' +
+        '<p><a href="' + URLS.modrinth + '">Modrinth</a> · <a href="' + URLS.spigot + '">SpigotMC</a> · <a href="' + URLS.github + '">GitHub</a> · <a href="' + URLS.bstats + '">bStats</a></p>';
+    applyTheme(state.theme);
+}
+
+function applyTheme(t){
+    state.theme = t;
+    document.documentElement.setAttribute('data-theme', t);
+    store('customtpa-theme', t);
+    var b = document.getElementById('themeToggle');
+    b.textContent = t === 'dark' ? '☀️' : '🌙';
+    b.setAttribute('aria-label', t === 'dark' ? L('Switch to light theme','Переключить на светлую тему') : L('Switch to dark theme','Переключить на тёмную тему'));
+    document.getElementById('metaTheme').setAttribute('content', t === 'dark' ? '#0b0b12' : '#f3f3fa');
+}
+
+function route(){
+    var m = /^#\/([\w-]+)/.exec(location.hash);
+    var id = m && byId(m[1]) ? m[1] : 'home';
+    state.page = id;
+    document.body.classList.remove('menu-open');
+    renderPage(false);
+}
+
+/* ---------- Search ---------- */
+function textOf(html){ var d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+function buildSearchIndex(){
+    searchIndex = PAGES.map(function(p){
+        return { id:p.id, title:p.title[state.lang], group:groupTitle(p.group), text:textOf(p.render()) };
+    });
+}
+function runSearch(q){
+    var box = document.getElementById('searchResults');
+    q = q.trim().toLowerCase();
+    if (q.length < 2){ box.classList.remove('open'); box.innerHTML = ''; return; }
+    if (!searchIndex) buildSearchIndex();
+    var results = [];
+    searchIndex.forEach(function(p){
+        var t = p.title.toLowerCase(), x = p.text.toLowerCase();
+        var inTitle = t.indexOf(q), inText = x.indexOf(q);
+        if (inTitle < 0 && inText < 0) return;
+        var score = (inTitle >= 0 ? 100 : 0) + (inText >= 0 ? 10 : 0);
+        var snip = '';
+        if (inText >= 0){
+            var s = Math.max(0, inText - 40), e = Math.min(p.text.length, inText + q.length + 80);
+            snip = (s > 0 ? '…' : '') + esc(p.text.slice(s, inText)) + '<mark>' + esc(p.text.slice(inText, inText + q.length)) + '</mark>' + esc(p.text.slice(inText + q.length, e)) + (e < p.text.length ? '…' : '');
+        }
+        results.push({ p:p, score:score, snip:snip });
+    });
+    results.sort(function(a, b){ return b.score - a.score; });
+    box.innerHTML = results.length ? results.slice(0, 8).map(function(r){
+        return '<a href="#/' + r.p.id + '" role="option"><span class="r-title">' + esc(r.p.title) + '</span><span class="r-group">' + esc(r.p.group) + '</span>' +
+            (r.snip ? '<span class="r-snip">' + r.snip + '</span>' : '') + '</a>';
+    }).join('') : '<div class="search-empty">' + L('Nothing found','Ничего не найдено') + '</div>';
+    box.classList.add('open');
+}
+
+/* ---------- Events ---------- */
+function setLang(lang){
+    state.lang = lang;
+    store('customtpa-lang', lang);
+    searchIndex = null;
+    renderChrome();
+    renderPage(true);
+    runSearch(document.getElementById('searchInput').value);
+}
+
+function init(){
+    var lang = load('customtpa-lang');
+    if (lang !== 'en' && lang !== 'ru'){
+        lang = ((navigator.language || 'en').toLowerCase().indexOf('ru') === 0) ? 'ru' : 'en';
+    }
+    state.lang = lang;
+    var theme = load('customtpa-theme');
+    if (theme !== 'dark' && theme !== 'light'){
+        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    }
+    state.theme = theme;
+
+    renderChrome();
+    route();
+    loadReleases();
+    loadModrinth();
+
+    window.addEventListener('hashchange', route);
+    document.getElementById('langToggle').addEventListener('click', function(){ setLang(state.lang === 'en' ? 'ru' : 'en'); });
+    document.getElementById('themeToggle').addEventListener('click', function(){ applyTheme(state.theme === 'dark' ? 'light' : 'dark'); });
+    document.getElementById('menuBtn').addEventListener('click', function(){ document.body.classList.toggle('menu-open'); });
+    document.getElementById('overlay').addEventListener('click', function(){ document.body.classList.remove('menu-open'); });
+
+    var input = document.getElementById('searchInput');
+    var results = document.getElementById('searchResults');
+    input.addEventListener('input', function(){ runSearch(input.value); });
+    input.addEventListener('focus', function(){ runSearch(input.value); });
+    input.addEventListener('keydown', function(e){
+        if (e.key === 'Escape'){ results.classList.remove('open'); input.blur(); }
+        if (e.key === 'Enter'){ var first = results.querySelector('a'); if (first){ location.hash = first.getAttribute('href'); results.classList.remove('open'); input.blur(); } }
+    });
+    results.addEventListener('click', function(){ results.classList.remove('open'); input.value = ''; });
+    document.addEventListener('click', function(e){ if (!e.target.closest('.search')) results.classList.remove('open'); });
+    document.addEventListener('keydown', function(e){
+        if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)){ e.preventDefault(); input.focus(); }
+    });
+
+    document.getElementById('main').addEventListener('click', function(e){
+        var b = e.target.closest('.copy-btn');
+        if (!b) return;
+        var text = b.parentNode.querySelector('pre').textContent;
+        var done = function(){ b.textContent = L('Copied','Скопировано'); setTimeout(function(){ b.textContent = L('Copy','Копировать'); }, 1400); };
+        if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); } else { done(); }
+    });
+    document.getElementById('toc').addEventListener('click', function(e){
+        var a = e.target.closest('a[data-target]');
+        if (!a) return;
+        var el = document.getElementById(a.getAttribute('data-target'));
+        if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    window.addEventListener('scroll', function(){
+        var links = document.querySelectorAll('#toc a[data-target]');
+        if (!links.length) return;
+        var current = null;
+        Array.prototype.forEach.call(links, function(a){
+            var el = document.getElementById(a.getAttribute('data-target'));
+            if (el && el.getBoundingClientRect().top < 140) current = a;
+        });
+        Array.prototype.forEach.call(links, function(a){ a.classList.toggle('active', a === current); });
+    }, { passive:true });
+
+    var loader = document.getElementById('page-loader');
+    function hideLoader(){
+        loader.classList.add('hidden');
+        setTimeout(function(){ loader.style.display = 'none'; }, 700);
+    }
+    if (document.readyState === 'complete') hideLoader();
+    else { window.addEventListener('load', hideLoader); setTimeout(hideLoader, 6000); }
+}
+
+init();
 })();
 </script>
 </body>
