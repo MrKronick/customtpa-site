@@ -527,7 +527,7 @@ var LANGUAGES = [
     ['🇮🇳','ಕನ್ನಡ'],['🇮🇳','മലയാളം'],['🇳🇵','नेपाली'],['🇱🇰','සිංහල'],['🇲🇲','မြန်မာ'],
     ['🇰🇿','Қазақша'],['🇺🇿','Oʻzbekcha'],['🇦🇿','Azərbaycan'],['🇬🇪','ქართული'],['🇦🇲','Հայերեն'],
     ['🇰🇭','ខ្មែរ'],['🇱🇦','ລາວ'],['🇲🇳','Монгол'],['🇸🇴','Soomaali'],['🇿🇦','isiZulu'],
-    ['🇪🇹','አማርኛ',true],['🌍','Kurdî',true],['🇦🇫','پښتو',true],['🇹🇯','Тоҷикӣ',true],['🇰🇬','Кыргызча',true]
+    ['🇪🇹','አማርኛ'],['🌍','Kurdî'],['🇦🇫','پښتو'],['🇹🇯','Тоҷикӣ'],['🇰🇬','Кыргызча']
 ];
 
 var FEATURES = [
@@ -807,7 +807,6 @@ page('messages','config','🎨','Messages and colours','Сообщения и ц
 
 page('languages','config','🌍','Languages','Языки', function(){
     return '<p class="lead">' + L('CustomTPA speaks 75 languages and picks the right one from the client language of every player.','CustomTPA поддерживает 75 языков и выбирает нужный по языку клиента каждого игрока.') + '</p>' +
-        note('ok', L('New in 2.4.1','Новое в 2.4.1'), '<p>' + L('Amharic, Kurdish, Pashto, Tajik and Kyrgyz.','Амхарский, курдский, пушту, таджикский и киргизский.') + '</p>') +
         '<div class="lang-grid">' + LANGUAGES.map(function(l){ return '<span class="lang-item' + (l[2] ? ' new' : '') + '">' + l[0] + ' ' + esc(l[1]) + '</span>'; }).join('') + '</div>' +
         '<h2>' + L('Add your own language','Добавить свой язык') + '</h2><ol>' +
         '<li>' + L('Copy ' + c('messages.yml') + ' (English) in the ' + c('lang') + ' folder.','Скопируйте ' + c('messages.yml') + ' (английский) в папке ' + c('lang') + '.') + '</li>' +
@@ -1078,7 +1077,7 @@ function renderSidebar(){
         var items = PAGES.filter(function(p){ return p.group === g[0]; });
         html += '<div class="nav-group"><div class="nav-title">' + esc(L(g[1], g[2])) + '</div>' + items.map(function(p){
             return '<a class="nav-link' + (p.id === state.page ? ' active' : '') + '" href="#/' + p.id + '"><span class="n-ico">' + p.icon + '</span>' + esc(p.title[state.lang]) +
-                (p.id === 'languages' ? '<span class="n-badge">NEW</span>' : '') + '</a>';
+                '' + '</a>';
         }).join('') + '</div>';
     });
     html += '<div class="sidebar-author">' + L('Created and maintained by','Создано и поддерживается') + ' <b>' + AUTHOR + '</b><br><a href="#/author">' + L('About the author','Об авторе') + '</a></div>';
