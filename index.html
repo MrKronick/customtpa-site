@@ -479,7 +479,6 @@ function fmtDate(iso){
 function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 
-/* ---------- Markdown (release notes) ---------- */
 function inlineMd(s){
     s = esc(s);
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -513,7 +512,6 @@ function md(text){
     return out.join('');
 }
 
-/* ---------- Data ---------- */
 var LANGUAGES = [
     ['🇬🇧','English'],['🇷🇺','Русский'],['🇺🇦','Українська'],['🇩🇪','Deutsch'],['🇫🇷','Français'],
     ['🇪🇸','Español'],['🇧🇷','Português (BR)'],['🇵🇹','Português (PT)'],['🇹🇷','Türkçe'],['🇮🇹','Italiano'],
@@ -557,7 +555,6 @@ var GROUPS = [
     ['project', 'Project', 'Проект']
 ];
 
-/* ---------- Pages ---------- */
 var PAGES = [];
 function page(id, group, icon, en, ru, render, badge){ PAGES.push({ id:id, group:group, icon:icon, title:{ en:en, ru:ru }, render:render, badge:badge }); }
 
@@ -657,14 +654,16 @@ page('compatibility','start','🖥️','Compatibility','Совместимост
             ['Spigot','1.21+', L('Supported','Поддерживается')],
             ['Bukkit','1.21+', L('Supported','Поддерживается')]
         ]) +
-        note('ok', L('Tested','Проверено'), '<p>' + L('Tested on Minecraft <b>1.21.11</b> with <b>Paper</b> and <b>Folia</b>.','Проверено на Minecraft <b>1.21.11</b> с ядрами <b>Paper</b> и <b>Folia</b>.') + '</p>') +
+        note('ok', L('Tested','Проверено'), '<p>' + L('Tested on <b>Paper 1.21.11</b> and <b>Folia 1.21.11</b>.','Проверено на <b>Paper 1.21.11</b> и <b>Folia 1.21.11</b>.') + '</p>') +
         '<h2>' + L('Folia','Folia') + '</h2>' +
         '<p>' + L('Teleports, countdowns, messages and request expiry run on the correct region threads.','Телепорты, отсчёт, сообщения и истечение запросов выполняются в нужных потоках регионов.') + '</p>' +
         note('warn', L('Vault on Folia','Vault на Folia'), '<p>' + L('Vault economy features are disabled on Folia. Requests are free there regardless of ' + c('tpa-cost') + ' and ' + c('tpahere-cost') + '.','Функции экономики Vault на Folia отключены. Запросы там бесплатны независимо от ' + c('tpa-cost') + ' и ' + c('tpahere-cost') + '.') + '</p>') +
+        note('warn', L('EssentialsX sync on Folia','Синхронизация с EssentialsX на Folia'), '<p>' + L('The optional ' + c('essentialsx-sync') + ' is not available on Folia, because EssentialsX does not support it.','Необязательная функция ' + c('essentialsx-sync') + ' на Folia недоступна, потому что EssentialsX его не поддерживает.') + '</p>') +
         '<h2>' + L('Optional plugins','Необязательные плагины') + '</h2><ul>' +
         '<li><b>PlaceholderAPI</b> — ' + L('placeholders in messages and the ' + c('%tpa_*%') + ' expansion.','плейсхолдеры в сообщениях и расширение ' + c('%tpa_*%') + '.') + '</li>' +
         '<li><b>LuckPerms</b> — ' + L('prefixes and suffixes via ' + c('%other_luckperms_prefix%') + '.','префиксы и суффиксы через ' + c('%other_luckperms_prefix%') + '.') + '</li>' +
-        '<li><b>Vault</b> — ' + L('paid requests.','платные запросы.') + '</li></ul>';
+        '<li><b>Vault</b> — ' + L('paid requests.','платные запросы.') + '</li>' +
+        '<li><b>EssentialsX</b> — ' + L('optional shared teleport cooldown (' + c('essentialsx-sync') + ', not available on Folia).','необязательный общий кулдаун телепорта (' + c('essentialsx-sync') + ', на Folia недоступно).') + '</li></ul>';
 });
 
 page('commands','usage','📋','Commands','Команды', function(){
@@ -712,6 +711,9 @@ page('features','usage','✨','Features guide','Руководство по фу
         '<h2>' + L('Limits','Ограничения') + '</h2>' +
         '<p>' + L(c('cooldown') + ' sets seconds between two requests, ' + c('daily-limit') + ' limits requests per 24 hours (0 means no limit). The bypass permissions are listed on the <a href="#/permissions">permissions page</a>.',
                   c('cooldown') + ' задаёт секунды между запросами, ' + c('daily-limit') + ' ограничивает число запросов за 24 часа (0 — без ограничений). Права на обход перечислены на <a href="#/permissions">странице прав</a>.') + '</p>' +
+        '<h2>' + L('EssentialsX cooldown sync','Синхронизация кулдауна с EssentialsX') + '</h2>' +
+        '<p>' + L('Off by default. With ' + c('essentialsx-sync.enabled: true') + ' both plugins share the EssentialsX ' + c('teleport-cooldown') + ': CustomTPA teleports and new ' + c('/tpa') + ' requests wait while it runs, and every successful CustomTPA teleport starts it. Players with ' + c('essentials.teleport.cooldown.bypass') + ' are not blocked. The pause between requests (' + c('cooldown') + ') stays separate. Not available on Folia.',
+                  'По умолчанию выключено. При ' + c('essentialsx-sync.enabled: true') + ' оба плагина используют ' + c('teleport-cooldown') + ' из EssentialsX: телепорты CustomTPA и новые запросы ' + c('/tpa') + ' ждут, пока он идёт, а каждый успешный телепорт CustomTPA его запускает. Игроков с ' + c('essentials.teleport.cooldown.bypass') + ' это не касается. Пауза между запросами (' + c('cooldown') + ') остаётся отдельной. На Folia недоступно.') + '</p>' +
         '<h2>' + L('Extras','Дополнительно') + '</h2><ul>' +
         '<li><b>' + L('Warm welcome','Тёплый приём') + '</b> — ' + L('a message for new players on their first join (' + c('warm-welcome.enabled') + ').','сообщение новым игрокам при первом входе (' + c('warm-welcome.enabled') + ').') + '</li>' +
         '<li><b>' + L('Visual effects','Визуальные эффекты') + '</b> — ' + L('particles when a teleport happens (' + c('teleport-effects') + ').','частицы при телепортации (' + c('teleport-effects') + ').') + '</li>' +
@@ -758,6 +760,9 @@ var CONFIG_ROWS = [
     ['tpa-back.enabled','false','Enable /tpaback','Включить /tpaback'],
     ['force-tpa.enabled','false','Enable /tpaforce','Включить /tpaforce'],
     ['force-tpa.notify-target','true','Tell the target about a forced teleport','Сообщать цели о принудительном телепорте'],
+    ['essentialsx-sync.enabled','false','Share one teleport cooldown with EssentialsX (not available on Folia)','Общий кулдаун телепорта с EssentialsX (на Folia недоступно)'],
+    ['essentialsx-sync.respect-essentials-cooldown','true','Block TPA teleports while the EssentialsX cooldown runs','Блокировать телепорты TPA, пока идёт кулдаун EssentialsX'],
+    ['essentialsx-sync.update-essentials-cooldown','true','Start the EssentialsX cooldown after every CustomTPA teleport','Запускать кулдаун EssentialsX после каждого телепорта CustomTPA'],
     ['tpa-cost','0','Price of /tpa (Vault, 0 = free)','Цена /tpa (Vault, 0 — бесплатно)'],
     ['tpahere-cost','0','Price of /tpahere (Vault, 0 = free)','Цена /tpahere (Vault, 0 — бесплатно)'],
     ['refund-on-cancel','true','Return the payment on deny, cancel or expiry','Возвращать оплату при отказе, отмене и истечении'],
@@ -793,15 +798,16 @@ page('messages','config','🎨','Messages and colours','Сообщения и ц
         '<h2>' + L('Example','Пример') + '</h2>' +
         pre('prefix: "<color:#ffaa00>[TPA]</color> "\ngui-title: "<gradient:#ffaa00:#b366ff>Teleport Requests</gradient>"\nrequest-sent: "<gray>Request sent to <reset>%other_luckperms_prefix%<white>%other_name%</white>"') +
         '<p>' + L('Available placeholders are listed on the <a href="#/placeholders">placeholders page</a>.','Доступные плейсхолдеры перечислены на <a href="#/placeholders">странице плейсхолдеров</a>.') + '</p>' +
-        note('note', L('Safe by design','Безопасно по умолчанию'), '<p>' + L('Values taken from other players (names, PlaceholderAPI values) are inserted as plain text, so MiniMessage tags inside them are never executed. Legacy colour codes in such values, for example in a LuckPerms prefix, still work.',
-            'Значения, полученные от других игроков (ники, значения PlaceholderAPI), вставляются как обычный текст, поэтому теги MiniMessage внутри них не выполняются. Классические цветовые коды в таких значениях, например в префиксе LuckPerms, продолжают работать.') + '</p>') +
+        note('note', L('Safe by design','Безопасно по умолчанию'), '<p>' + L('Values taken from other players (names, PlaceholderAPI values) are inserted as plain text, so MiniMessage tags inside them are never executed. Legacy colour codes in such values, for example in a LuckPerms prefix, still work. Placeholders that cannot be resolved are hidden and reported once in the console.',
+            'Значения, полученные от других игроков (ники, значения PlaceholderAPI), вставляются как обычный текст, поэтому теги MiniMessage внутри них не выполняются. Классические цветовые коды в таких значениях, например в префиксе LuckPerms, продолжают работать. Плейсхолдеры, которые не удалось вычислить, скрываются, а в консоль выводится одно предупреждение.') + '</p>') +
+        note('warn', L('Chat shows %luckperms_prefix%?','В чате виден %luckperms_prefix%?'), '<p>' + L('Install the PlaceholderAPI expansion: ' + c('/papi ecloud download LuckPerms') + ', then ' + c('/papi reload') + '.','Установите расширение PlaceholderAPI: ' + c('/papi ecloud download LuckPerms') + ', затем ' + c('/papi reload') + '.') + '</p>') +
         '<h2>' + L('When the plugin is updated','При обновлении плагина') + '</h2>' +
         '<p>' + L('Your edits are kept. New keys are added to existing files, and if a key is missing in a language the English text is used.','Ваши правки сохраняются. Новые ключи добавляются в существующие файлы, а если ключа нет в языке, используется английский текст.') + '</p>';
 });
 
 page('languages','config','🌍','Languages','Языки', function(){
     return '<p class="lead">' + L('CustomTPA speaks 75 languages and picks the right one from the client language of every player.','CustomTPA поддерживает 75 языков и выбирает нужный по языку клиента каждого игрока.') + '</p>' +
-        note('ok', L('New in 2.4.0','Новое в 2.4.0'), '<p>' + L('Amharic, Kurdish, Pashto, Tajik and Kyrgyz.','Амхарский, курдский, пушту, таджикский и киргизский.') + '</p>') +
+        note('ok', L('New in 2.4.1','Новое в 2.4.1'), '<p>' + L('Amharic, Kurdish, Pashto, Tajik and Kyrgyz.','Амхарский, курдский, пушту, таджикский и киргизский.') + '</p>') +
         '<div class="lang-grid">' + LANGUAGES.map(function(l){ return '<span class="lang-item' + (l[2] ? ' new' : '') + '">' + l[0] + ' ' + esc(l[1]) + '</span>'; }).join('') + '</div>' +
         '<h2>' + L('Add your own language','Добавить свой язык') + '</h2><ol>' +
         '<li>' + L('Copy ' + c('messages.yml') + ' (English) in the ' + c('lang') + ' folder.','Скопируйте ' + c('messages.yml') + ' (английский) в папке ' + c('lang') + '.') + '</li>' +
@@ -943,6 +949,10 @@ page('faq','project','❓','FAQ','Вопросы и ответы', function(){
          L('If a key is missing in a language file, the English text is used. Add the key to your file to translate it.','Если ключа нет в языковом файле, используется английский текст. Добавьте ключ в свой файл, чтобы перевести его.')],
         [L('I edited a language file — will an update erase it?','Я изменил языковой файл — обновление его сотрёт?'),
          L('No. Updates only add new keys. Files are replaced only with ' + c('lang-overwrite-on-update: true') + ', and the old ones are saved as ' + c('.bak') + '.','Нет. Обновления только добавляют новые ключи. Файлы заменяются лишь при ' + c('lang-overwrite-on-update: true') + ', а старые сохраняются как ' + c('.bak') + '.')],
+        [L('How do I share the teleport cooldown with EssentialsX?','Как сделать общий кулдаун телепорта с EssentialsX?'),
+         L('Set ' + c('essentialsx-sync.enabled: true') + '. CustomTPA then follows the EssentialsX ' + c('teleport-cooldown') + ' and starts it after every teleport. The request cooldown between requests stays separate. It does not work on Folia.','Включите ' + c('essentialsx-sync.enabled: true') + '. Тогда CustomTPA учитывает ' + c('teleport-cooldown') + ' из EssentialsX и запускает его после каждого телепорта. Кулдаун между запросами остаётся отдельным. На Folia не работает.')],
+        [L('Chat shows %luckperms_prefix% instead of a prefix','В чате виден %luckperms_prefix% вместо префикса'),
+         L('The PlaceholderAPI expansion for LuckPerms is missing. Run ' + c('/papi ecloud download LuckPerms') + ' and then ' + c('/papi reload') + '.','Не установлено расширение PlaceholderAPI для LuckPerms. Выполните ' + c('/papi ecloud download LuckPerms') + ', затем ' + c('/papi reload') + '.')],
         [L('Where do I report a bug?','Куда сообщить об ошибке?'),
          L('Open an issue on <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub</a> or write to ' + AUTHOR + ' on Discord (' + c('mrkronick') + ').','Создайте issue на <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub</a> или напишите ' + AUTHOR + ' в Discord (' + c('mrkronick') + ').')]
     ];
@@ -971,12 +981,10 @@ page('author','project','👤','About the author','Об авторе', function(
         '<p>' + L('Thank you to everyone who downloads, tests and supports CustomTPA. Your feedback shapes every release.','Спасибо всем, кто скачивает, тестирует и поддерживает CustomTPA. Ваши отзывы влияют на каждый релиз.') + '</p>';
 });
 
-/* ---------- Helpers over pages ---------- */
 function byId(id){ for (var i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return PAGES[i]; return null; }
 function pageIndex(id){ for (var i = 0; i < PAGES.length; i++) if (PAGES[i].id === id) return i; return 0; }
 function groupTitle(g){ for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][0] === g) return L(GROUPS[i][1], GROUPS[i][2]); return ''; }
 
-/* ---------- Releases ---------- */
 function semverKey(tag){
     var nums = String(tag).replace(/^[^0-9]*/, '').split(/[.\-+_]/).map(function(x){ return parseInt(x, 10); });
     return nums.map(function(n){ return isNaN(n) ? 0 : n; });
@@ -1062,7 +1070,6 @@ function refreshDynamic(){
     searchIndex = null;
 }
 
-/* ---------- Rendering ---------- */
 var searchIndex = null;
 
 function renderSidebar(){
@@ -1141,7 +1148,6 @@ function route(){
     renderPage(false);
 }
 
-/* ---------- Search ---------- */
 function textOf(html){ var d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
 function buildSearchIndex(){
     searchIndex = PAGES.map(function(p){
@@ -1174,7 +1180,6 @@ function runSearch(q){
     box.classList.add('open');
 }
 
-/* ---------- Events ---------- */
 function setLang(lang){
     state.lang = lang;
     store('customtpa-lang', lang);
