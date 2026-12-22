@@ -531,6 +531,13 @@ var LANGUAGES = [
 ];
 
 var FEATURES = [
+    ['🏠', 'Homes, warps, spawn', 'Дома, варпы, спавн', 'Optional, disabled by default, each part has its own switch.', 'Необязательно, выключено по умолчанию, у каждой части свой переключатель.'],
+    ['❄️', 'Winter theme', 'Зимняя тема', 'Snowflake accents, an icy menu and snow particles.', 'Снежинки в чате, ледяное меню и снежные частицы.'],
+    ['✨', 'Teleport ritual', 'Ритуал телепорта', 'Boss bar countdown, particle spiral, arrival burst.', 'Полоса BossBar, спираль частиц, вспышка при прибытии.'],
+    ['📋', 'Informative menu', 'Информативное меню', 'World, biome, height and health on every request.', 'Мир, биом, высота и здоровье в каждом запросе.'],
+    ['⭐', 'Favorites and blocks', 'Избранные и блокировки', '/tpfav, /tpblock and friends-only mode.', '/tpfav, /tpblock и режим «только друзья».'],
+    ['🛡️', 'Safe teleport', 'Безопасный телепорт', 'Warns about lava, the void, falls and mobs.', 'Предупреждает о лаве, пустоте, падении и мобах.'],
+    ['🚦', 'Mass teleport protection', 'Защита от массовых телепортов', 'Teleport queue and request limits.', 'Очередь телепортов и лимиты запросов.'],
     ['🌍', '75 languages', '75 языков', 'Automatic per-player language detection.', 'Автоматическое определение языка игрока.'],
     ['💰', 'Vault economy', 'Экономика Vault', 'Cost for /tpa and /tpahere with automatic refunds.', 'Цена за /tpa и /tpahere с автоматическим возвратом.'],
     ['💬', 'Chat buttons', 'Кнопки в чате', 'Clickable Accept, Deny and Cancel.', 'Кликабельные «Принять», «Отклонить» и «Отмена».'],
@@ -593,8 +600,8 @@ page('home','start','🏠','Home','Главная', function(){
         '<a class="hero-chip" href="#/author"><img src="https://github.com/MrKronick.png?size=64" alt="" onerror="this.style.display=\'none\'">' + L('A plugin by','Плагин от') + ' <b>' + AUTHOR + '</b></a>' +
         '<h1>CustomTPA</h1>' +
         '<p class="lead">' + L(
-            'Modern teleport requests for Paper, Purpur, Folia, Spigot and Bukkit. One JAR, 75 languages, a clean GUI, chat buttons, Vault economy and full MiniMessage support. Written and maintained by ' + AUTHOR + '.',
-            'Современные запросы телепортации для Paper, Purpur, Folia, Spigot и Bukkit. Один JAR, 75 языков, удобное меню, кнопки в чате, экономика Vault и полная поддержка MiniMessage. Автор и разработчик — ' + AUTHOR + '.') + '</p>' +
+            'Modern teleport requests for Paper, Purpur, Folia, Spigot and Bukkit. One JAR, 75 languages, a winter theme with a teleport ritual, a clean GUI, chat buttons, Vault economy and full MiniMessage support. Written and maintained by ' + AUTHOR + '.',
+            'Современные запросы телепортации для Paper, Purpur, Folia, Spigot и Bukkit. Один JAR, 75 языков, зимняя тема с ритуалом телепортации, удобное меню, кнопки в чате, экономика Vault и полная поддержка MiniMessage. Автор и разработчик — ' + AUTHOR + '.') + '</p>' +
         '<div class="hero-actions"><a class="btn btn-primary" href="#/installation">' + L('Get started','Начать') + '</a>' +
         '<a class="btn btn-purple" href="#/commands">' + L('Commands','Команды') + '</a>' +
         '<a class="btn btn-ghost" href="#/releases">' + L('Releases','Релизы') + '</a></div>' +
@@ -678,6 +685,19 @@ page('commands','usage','📋','Commands','Команды', function(){
         ['/tpa gui', L('Open the graphical request menu','Открыть графическое меню запросов'), '—'],
         ['/tpastats', L('Show your sent / accepted / denied counters','Показать счётчики отправленных, принятых и отклонённых запросов'), '—'],
         ['/tpaback', L('Return to the place before your last teleport','Вернуться на место до последнего телепорта'), '—'],
+        ['/sethome [name]', L('Save a home (optional, needs homes.enabled)','Сохранить дом (необязательно, нужен homes.enabled)'), '—'],
+        ['/home [name]', L('Teleport to a home','Телепорт в дом'), '—'],
+        ['/delhome <name>', L('Delete a home','Удалить дом'), '—'],
+        ['/homes', L('List your homes','Список ваших домов'), '—'],
+        ['/setwarp <name>', L('Create or move a warp (optional, needs warps.enabled)','Создать или переместить варп (необязательно, нужен warps.enabled)'), '—'],
+        ['/warp [name]', L('Teleport to a warp (lists warps without a name)','Телепорт на варп (без имени - список варпов)'), '—'],
+        ['/delwarp <name>', L('Delete a warp','Удалить варп'), '—'],
+        ['/warps', L('List the warps','Список варпов'), '—'],
+        ['/setspawn', L('Set the spawn point (optional, needs spawn.enabled)','Задать точку спавна (необязательно, нужен spawn.enabled)'), '—'],
+        ['/spawn', L('Teleport to the spawn point','Телепорт на спавн'), '—'],
+        ['/tpfav <player|list>', L('Add or remove a favorite player, or list them','Добавить или убрать избранного игрока, либо показать список'), '—'],
+        ['/tpblock <player|remove|list>', L('Block a player from sending you requests','Заблокировать игрока, чтобы он не мог отправлять вам запросы'), '—'],
+        ['/tpfriends', L('Only your favorites can send you requests (toggle)','Запросы могут отправлять только ваши избранные (переключатель)'), '—'],
         ['/tpaforce <player>', L('Teleport to a player without a request (admin)','Телепорт к игроку без запроса (администратор)'), '—'],
         ['/customtpa reload', L('Reload the configuration (admin)','Перезагрузить конфигурацию (администратор)'), '/ctpa']
     ];
@@ -714,6 +734,29 @@ page('features','usage','✨','Features guide','Руководство по фу
         '<h2>' + L('EssentialsX cooldown sync','Синхронизация кулдауна с EssentialsX') + '</h2>' +
         '<p>' + L('Off by default. With ' + c('essentialsx-sync.enabled: true') + ' both plugins share the EssentialsX ' + c('teleport-cooldown') + ': CustomTPA teleports and new ' + c('/tpa') + ' requests wait while it runs, and every successful CustomTPA teleport starts it. Players with ' + c('essentials.teleport.cooldown.bypass') + ' are not blocked. The pause between requests (' + c('cooldown') + ') stays separate. Not available on Folia.',
                   'По умолчанию выключено. При ' + c('essentialsx-sync.enabled: true') + ' оба плагина используют ' + c('teleport-cooldown') + ' из EssentialsX: телепорты CustomTPA и новые запросы ' + c('/tpa') + ' ждут, пока он идёт, а каждый успешный телепорт CustomTPA его запускает. Игроков с ' + c('essentials.teleport.cooldown.bypass') + ' это не касается. Пауза между запросами (' + c('cooldown') + ') остаётся отдельной. На Folia недоступно.') + '</p>' +
+        '<h2>' + L('Homes, warps and spawn','Дома, варпы и спавн') + '</h2>' +
+        '<p>' + L('Three optional parts, all disabled by default: ' + c('homes.enabled') + ', ' + c('warps.enabled') + ' and ' + c('spawn.enabled') + '. Each is switched on separately and a restart is needed after changing the switches. The commands are registered only for enabled parts, so they do not clash with other plugins: if EssentialsX already uses ' + c('/home') + ', the plugin that registered it first keeps it, and these stay available as ' + c('/customtpa:home') + '.',
+                  'Три необязательные части, все выключены по умолчанию: ' + c('homes.enabled') + ', ' + c('warps.enabled') + ' и ' + c('spawn.enabled') + '. Каждая включается отдельно, после смены переключателей нужен перезапуск. Команды регистрируются только для включённых частей и не конфликтуют с другими плагинами: если ' + c('/home') + ' уже занят EssentialsX, команда остаётся за тем, кто зарегистрировал её первым, а эти доступны как ' + c('/customtpa:home') + '.') + '</p>' +
+        '<ul><li>' + L('They use the same delay, queue, ritual, world filter and safe teleport as /tpa, work with /tpaback and each has its own cooldown.','Они используют ту же задержку, очередь, ритуал, фильтр миров и безопасный телепорт, что и /tpa, работают с /tpaback, и у каждой части свой кулдаун.') + '</li>' +
+        '<li>' + L('Homes: ' + c('homes.default-limit') + ' or ' + c('customtpa.homes.limit.<number>') + ' sets how many a player can have. Names: letters, digits, - and _.','Дома: ' + c('homes.default-limit') + ' или ' + c('customtpa.homes.limit.<число>') + ' задают, сколько домов может быть у игрока. Имена: буквы, цифры, - и _.') + '</li>' +
+        '<li>' + L('Warps: with ' + c('warps.per-warp-permission') + ' every warp needs ' + c('customtpa.warp.use.<name>') + '.','Варпы: при ' + c('warps.per-warp-permission') + ' каждый варп требует ' + c('customtpa.warp.use.<имя>') + '.') + '</li>' +
+        '<li>' + L('Spawn: one point or one per world; optional teleport on first join and after death (only without a bed or respawn anchor).','Спавн: одна точка или по одной на мир; необязательная телепортация при первом входе и после смерти (только без кровати и якоря).') + '</li>' +
+        '<li>' + L('Data is saved in ' + c('homes.yml') + ', ' + c('warps.yml') + ' and ' + c('spawn.yml') + ' with a ' + c('.bak') + ' copy. On Folia the safe teleport check is skipped for these teleports.','Данные сохраняются в ' + c('homes.yml') + ', ' + c('warps.yml') + ' и ' + c('spawn.yml') + ' с копией ' + c('.bak') + '. На Folia проверка безопасного телепорта для них пропускается.') + '</li></ul>' +
+        '<h2>' + L('Winter theme','Зимняя тема') + '</h2>' +
+        '<p>' + L(c('theme: winter') + ' adds a snowflake to every plugin message, an icy menu frame with a gradient title and snow particles. ' + c('classic') + ' keeps the plain look, ' + c('auto') + ' uses the winter look only from December to February.',
+                  c('theme: winter') + ' добавляет снежинку к каждому сообщению плагина, ледяную рамку меню с градиентным заголовком и снежные частицы. ' + c('classic') + ' оставляет прежний вид, ' + c('auto') + ' включает зиму только с декабря по февраль.') + '</p>' +
+        '<h2>' + L('Teleport ritual','Ритуал телепортации') + '</h2>' +
+        '<p>' + L('During the delay a boss bar fills up, particles spiral around the player and the countdown sound rises in pitch. On arrival there is a particle burst and a sound. Every part has its own switch in the ' + c('ritual') + ' section, and with ' + c('cancel-on-damage') + ' taking damage cancels the teleport. ' + c('ritual.enabled: false') + ' brings back the plain action bar countdown.',
+                  'Во время задержки заполняется полоса BossBar, вокруг игрока кружатся частицы, а звук отсчёта становится выше. При прибытии появляются вспышка частиц и звук. У каждой части есть свой переключатель в разделе ' + c('ritual') + ', а при ' + c('cancel-on-damage') + ' получение урона отменяет телепорт. ' + c('ritual.enabled: false') + ' возвращает обычный отсчёт в action bar.') + '</p>' +
+        '<h2>' + L('Safe teleport','Безопасный телепорт') + '</h2>' +
+        '<p>' + L(c('safe-teleport.mode') + ' checks the destination for lava and fire, the void, a long fall and hostile mobs nearby. ' + c('warn') + ' tells the teleporting player, ' + c('block') + ' cancels the teleport, ' + c('off') + ' disables the check. Players with ' + c('customtpa.bypass.safe') + ' are never blocked.',
+                  c('safe-teleport.mode') + ' проверяет место назначения на лаву и огонь, пустоту, долгое падение и враждебных мобов рядом. ' + c('warn') + ' предупреждает телепортируемого игрока, ' + c('block') + ' отменяет телепорт, ' + c('off') + ' отключает проверку. Игроков с ' + c('customtpa.bypass.safe') + ' это не блокирует.') + '</p>' +
+        '<h2>' + L('Favorites, block list and friends-only','Избранные, чёрный список и «только друзья»') + '</h2>' +
+        '<p>' + L('Right-click a request head in the menu or use ' + c('/tpfav') + ' to mark favorites; they are pinned to the top. ' + c('/tpblock') + ' stops a player from sending you requests and cancels the ones that are waiting. With ' + c('/tpfriends') + ' only your favorites can send requests. Data is saved in ' + c('playerdata.yml') + '.',
+                  'Правый клик по голове в меню или ' + c('/tpfav') + ' отмечают избранных; они закрепляются сверху. ' + c('/tpblock') + ' запрещает игроку отправлять вам запросы и отменяет уже ожидающие. С ' + c('/tpfriends') + ' запросы могут отправлять только ваши избранные. Данные сохраняются в ' + c('playerdata.yml') + '.') + '</p>' +
+        '<h2>' + L('Mass teleport protection','Защита от массовых телепортов') + '</h2>' +
+        '<p>' + L('Accepted teleports go through a queue that runs ' + c('performance.max-teleports-per-second') + ' teleports per second. While the queue is too long, new accepts are refused, and new requests are refused when too many are already waiting. Players are told how long they have to wait.',
+                  'Принятые телепорты проходят через очередь, которая выполняет ' + c('performance.max-teleports-per-second') + ' телепортов в секунду. Пока очередь слишком длинная, новые принятия отклоняются, а новые запросы отклоняются, если их уже ждёт слишком много. Игрокам сообщается, сколько ждать.') + '</p>' +
         '<h2>' + L('Extras','Дополнительно') + '</h2><ul>' +
         '<li><b>' + L('Warm welcome','Тёплый приём') + '</b> — ' + L('a message for new players on their first join (' + c('warm-welcome.enabled') + ').','сообщение новым игрокам при первом входе (' + c('warm-welcome.enabled') + ').') + '</li>' +
         '<li><b>' + L('Visual effects','Визуальные эффекты') + '</b> — ' + L('particles when a teleport happens (' + c('teleport-effects') + ').','частицы при телепортации (' + c('teleport-effects') + ').') + '</li>' +
@@ -726,6 +769,8 @@ page('gui','usage','🖼️','GUI menu','Меню GUI', function(){
     return '<p class="lead">' + L('Open the menu with ' + c('/tpa gui') + ' (permission ' + c('tpa.gui') + ').','Откройте меню командой ' + c('/tpa gui') + ' (право ' + c('tpa.gui') + ').') + '</p>' +
         '<h2>' + L('How it works','Как это работает') + '</h2><ol>' +
         '<li>' + L('Incoming requests are shown as player heads. The menu grows from 27 to 54 slots when there are more requests.','Входящие запросы показываются головами игроков. Меню увеличивается с 27 до 54 слотов, если запросов больше.') + '</li>' +
+        '<li>' + L('Each head shows the world, biome, height and health of the player and warns if their position looks dangerous.','На каждой голове видны мир, биом, высота и здоровье игрока и предупреждение, если его позиция опасна.') + '</li>' +
+        '<li>' + L('Right-click a head to add the player to your favorites or remove them. Favorites stay at the top.','Правый клик по голове добавляет игрока в избранные или убирает его. Избранные всегда сверху.') + '</li>' +
         '<li>' + L('Click a head to select the request. The selected head glows.','Нажмите на голову, чтобы выбрать запрос. Выбранная голова светится.') + '</li>' +
         '<li>' + L('Use the buttons in the bottom row.','Используйте кнопки в нижнем ряду.') + '</li></ol>' +
         table([L('Button','Кнопка'), L('Action','Действие'), L('Permission','Право')], [
@@ -767,6 +812,35 @@ var CONFIG_ROWS = [
     ['tpahere-cost','0','Price of /tpahere (Vault, 0 = free)','Цена /tpahere (Vault, 0 — бесплатно)'],
     ['refund-on-cancel','true','Return the payment on deny, cancel or expiry','Возвращать оплату при отказе, отмене и истечении'],
     ['auto-accept-tpahere','false','Let /tpaauto accept /tpahere too','Разрешить /tpaauto принимать и /tpahere'],
+    ['theme','winter','winter, classic or auto (winter from December to February)','winter, classic или auto (зима с декабря по февраль)'],
+    ['ritual.enabled','true','Boss bar, particles and sounds during the delay','BossBar, частицы и звуки во время задержки'],
+    ['ritual.bossbar','true','Boss bar with the countdown (otherwise the action bar)','BossBar с отсчётом (иначе action bar)'],
+    ['ritual.spiral','true','Particle spiral around the player','Спираль частиц вокруг игрока'],
+    ['ritual.sounds','true','Countdown sound with a rising pitch','Звук отсчёта с растущим тоном'],
+    ['ritual.arrival-burst','true','Particles and a sound at the destination','Частицы и звук в точке прибытия'],
+    ['ritual.cancel-on-damage','true','Taking damage cancels the teleport','Получение урона отменяет телепорт'],
+    ['ritual.particle','""','Particle type (empty = theme default)','Тип частиц (пусто - по теме)'],
+    ['ritual.arrival-sound','""','Arrival sound (empty = theme default)','Звук прибытия (пусто - по теме)'],
+    ['safe-teleport.mode','warn','off, warn or block dangerous destinations','off, warn или block для опасных мест'],
+    ['safe-teleport.fall-distance','8','Blocks without ground that count as a long fall','Блоков без опоры, считающихся долгим падением'],
+    ['safe-teleport.mob-radius','8','Radius for counting hostile mobs','Радиус подсчёта враждебных мобов'],
+    ['safe-teleport.mob-count','4','Hostile mobs that count as dangerous (0 = ignore)','Число враждебных мобов, считающееся опасным (0 - игнорировать)'],
+    ['players.max-favorites','30','Favorite players per player','Избранных игроков на одного игрока'],
+    ['players.max-blocked','100','Blocked players per player','Заблокированных игроков на одного игрока'],
+    ['performance.max-teleports-per-second','10','Teleports executed per second (0 = no limit)','Телепортов в секунду (0 - без лимита)'],
+    ['performance.max-queued-teleports','200','Queue length at which new accepts are refused','Длина очереди, при которой новые принятия отклоняются'],
+    ['performance.max-active-requests','500','Waiting requests at which new requests are refused','Число ожидающих запросов, при котором новые отклоняются'],
+    ['homes.enabled','false','Enable /sethome, /home, /delhome, /homes (restart needed)','Включить /sethome, /home, /delhome, /homes (нужен перезапуск)'],
+    ['homes.default-limit','3','Homes per player (raise with customtpa.homes.limit.<number>)','Домов на игрока (больше - через customtpa.homes.limit.<число>)'],
+    ['homes.cooldown','0','Seconds between /home uses','Секунд между использованиями /home'],
+    ['warps.enabled','false','Enable /setwarp, /warp, /delwarp, /warps (restart needed)','Включить /setwarp, /warp, /delwarp, /warps (нужен перезапуск)'],
+    ['warps.cooldown','0','Seconds between /warp uses','Секунд между использованиями /warp'],
+    ['warps.per-warp-permission','false','Every warp needs customtpa.warp.use.<name>','Каждый варп требует customtpa.warp.use.<имя>'],
+    ['spawn.enabled','false','Enable /setspawn and /spawn (restart needed)','Включить /setspawn и /spawn (нужен перезапуск)'],
+    ['spawn.cooldown','0','Seconds between /spawn uses','Секунд между использованиями /spawn'],
+    ['spawn.per-world','false','One spawn point for every world','Своя точка спавна для каждого мира'],
+    ['spawn.teleport-on-first-join','false','Teleport new players to spawn','Телепортировать новых игроков на спавн'],
+    ['spawn.teleport-on-respawn','false','Respawn at spawn when there is no bed or anchor','Возрождать на спавне, если нет кровати или якоря'],
     ['lang-overwrite-on-update','false','Replace bundled language files on update (.bak is kept)','Заменять встроенные языковые файлы при обновлении (.bak сохраняется)'],
     ['commands.<name>.description','—','Text shown in /help','Текст в /help'],
     ['commands.<name>.usage','—','Usage line shown in /help','Строка использования в /help']
@@ -874,10 +948,25 @@ page('permissions','ref','🛡','Permissions','Права', function(){
         ['customtpa.bypass.cooldown','op',L('Skip the request cooldown','Пропускать кулдаун запросов')],
         ['customtpa.bypass.blacklist','op',L('Ignore the world filter','Игнорировать фильтр миров')],
         ['customtpa.bypass.limit','op',L('Ignore the daily limit','Игнорировать дневной лимит')],
+        ['customtpa.home','true',L('Use /home and /homes','Использовать /home и /homes')],
+        ['customtpa.sethome','true',L('Use /sethome and /delhome','Использовать /sethome и /delhome')],
+        ['customtpa.homes.unlimited','op',L('Unlimited number of homes','Неограниченное число домов')],
+        ['customtpa.homes.limit.<number>','-',L('Allow this many homes','Разрешить столько домов')],
+        ['customtpa.warp','true',L('Use /warp and /warps','Использовать /warp и /warps')],
+        ['customtpa.warp.set','op',L('Use /setwarp','Использовать /setwarp')],
+        ['customtpa.warp.delete','op',L('Use /delwarp','Использовать /delwarp')],
+        ['customtpa.warp.use.<name>','-',L('Use one warp (with warps.per-warp-permission)','Использовать один варп (при warps.per-warp-permission)')],
+        ['customtpa.spawn','true',L('Use /spawn','Использовать /spawn')],
+        ['customtpa.spawn.set','op',L('Use /setspawn','Использовать /setspawn')],
+        ['customtpa.favorites','true',L('Use /tpfav and favorites in the menu','Использовать /tpfav и избранных в меню')],
+        ['customtpa.block','true',L('Use /tpblock','Использовать /tpblock')],
+        ['customtpa.friends','true',L('Use /tpfriends','Использовать /tpfriends')],
+        ['customtpa.bypass.safe','op',L('Teleport even when the destination looks dangerous','Телепортироваться, даже если место назначения опасно')],
+        ['customtpa.bypass.block','op',L('Send requests to players who blocked you','Отправлять запросы игрокам, которые вас заблокировали')],
         ['customtpa.bypass.cost','false',L('Skip the Vault payment','Не платить через Vault')]
     ];
     return '<p class="lead">' + L('Grant these nodes with any permissions plugin, for example LuckPerms.','Выдавайте эти права любым плагином прав, например LuckPerms.') + '</p>' +
-        table([L('Permission','Право'), L('Default','По умолчанию'), L('Description','Описание')], rows.map(function(r){ return ['<code>' + r[0] + '</code>', '<code>' + r[1] + '</code>', esc(r[2])]; })) +
+        table([L('Permission','Право'), L('Default','По умолчанию'), L('Description','Описание')], rows.map(function(r){ return ['<code>' + esc(r[0]) + '</code>', '<code>' + esc(r[1]) + '</code>', esc(r[2])]; })) +
         '<p>' + L('The delay bypass is checked on the player who is being teleported.','Обход задержки проверяется у игрока, которого телепортируют.') + '</p>';
 });
 
@@ -952,6 +1041,14 @@ page('faq','project','❓','FAQ','Вопросы и ответы', function(){
          L('Set ' + c('essentialsx-sync.enabled: true') + '. CustomTPA then follows the EssentialsX ' + c('teleport-cooldown') + ' and starts it after every teleport. The request cooldown between requests stays separate. It does not work on Folia.','Включите ' + c('essentialsx-sync.enabled: true') + '. Тогда CustomTPA учитывает ' + c('teleport-cooldown') + ' из EssentialsX и запускает его после каждого телепорта. Кулдаун между запросами остаётся отдельным. На Folia не работает.')],
         [L('Chat shows %luckperms_prefix% instead of a prefix','В чате виден %luckperms_prefix% вместо префикса'),
          L('The PlaceholderAPI expansion for LuckPerms is missing. Run ' + c('/papi ecloud download LuckPerms') + ' and then ' + c('/papi reload') + '.','Не установлено расширение PlaceholderAPI для LuckPerms. Выполните ' + c('/papi ecloud download LuckPerms') + ', затем ' + c('/papi reload') + '.')],
+        [L('How do I get the old look back?','Как вернуть прежний вид?'),
+         L('Set ' + c('theme: classic') + ' for the look without snow, and ' + c('ritual.enabled: false') + ' for the plain countdown in the action bar.','Поставьте ' + c('theme: classic') + ', чтобы убрать снег, и ' + c('ritual.enabled: false') + ', чтобы вернуть обычный отсчёт в action bar.')],
+        [L('A request says it cannot be accepted right now','Запрос нельзя принять прямо сейчас'),
+         L('Too many teleports are waiting in the queue. Try again in a few seconds, or raise ' + c('performance.max-teleports-per-second') + '.','В очереди слишком много телепортов. Повторите через несколько секунд или увеличьте ' + c('performance.max-teleports-per-second') + '.')],
+        [L('The plugin warns that my destination is dangerous','Плагин предупреждает, что место назначения опасно'),
+         L('That is the safe teleport check (lava, void, long fall, hostile mobs). Change ' + c('safe-teleport.mode') + ' to ' + c('off') + ' or ' + c('block') + '.','Это проверка безопасного телепорта (лава, пустота, падение, мобы). Измените ' + c('safe-teleport.mode') + ' на ' + c('off') + ' или ' + c('block') + '.')],
+        [L('/home, /warp or /spawn do not exist','Команд /home, /warp или /spawn нет'),
+         L('They are optional and disabled by default. Set ' + c('homes.enabled') + ', ' + c('warps.enabled') + ' or ' + c('spawn.enabled') + ' to true and restart the server. If another plugin already owns the command, use ' + c('/customtpa:home') + '.','Они необязательные и выключены по умолчанию. Включите ' + c('homes.enabled') + ', ' + c('warps.enabled') + ' или ' + c('spawn.enabled') + ' и перезапустите сервер. Если команду уже занял другой плагин, используйте ' + c('/customtpa:home') + '.')],
         [L('Where do I report a bug?','Куда сообщить об ошибке?'),
          L('Open an issue on <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub</a> or write to ' + AUTHOR + ' on Discord (' + c('mrkronick') + ').','Создайте issue на <a href="' + URLS.issues + '" target="_blank" rel="noopener">GitHub</a> или напишите ' + AUTHOR + ' в Discord (' + c('mrkronick') + ').')]
     ];
