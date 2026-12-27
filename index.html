@@ -616,7 +616,7 @@ page('home','start','🏠','Home','Главная', function(){
             return '<div class="card"><h4>' + f[0] + ' ' + esc(L(f[1], f[2])) + '</h4><p>' + esc(L(f[3], f[4])) + '</p></div>';
         }).join('') + '</div>' +
         '<h2>' + L('Explore the wiki','Разделы вики') + '</h2>' +
-        '<div class="grid">' + ['commands','config','permissions','languages','economy','releases'].map(function(id){
+        '<div class="grid">' + ['commands','config','databases','permissions','languages','economy','releases'].map(function(id){
             var p = byId(id);
             return '<a class="card" href="#/' + id + '"><h4>' + p.icon + ' ' + esc(p.title[state.lang]) + '</h4><p>' + esc(pageBlurb(id)) + '</p></a>';
         }).join('') + '</div>';
@@ -629,6 +629,7 @@ function pageBlurb(id){
         permissions: L('Permission nodes and their defaults.','Права и значения по умолчанию.'),
         languages: L('75 languages and how to add your own.','75 языков и как добавить свой.'),
         economy: L('Prices, refunds and Vault.','Цены, возврат денег и Vault.'),
+        databases: L('SQLite, H2, MySQL and PostgreSQL.','SQLite, H2, MySQL и PostgreSQL.'),
         releases: L('Every tag published on GitHub.','Все теги, опубликованные на GitHub.')
     };
     return m[id] || '';
@@ -741,7 +742,7 @@ page('features','usage','✨','Features guide','Руководство по фу
         '<li>' + L('Homes: ' + c('homes.default-limit') + ' or ' + c('customtpa.homes.limit.<number>') + ' sets how many a player can have. Names: letters, digits, - and _.','Дома: ' + c('homes.default-limit') + ' или ' + c('customtpa.homes.limit.<число>') + ' задают, сколько домов может быть у игрока. Имена: буквы, цифры, - и _.') + '</li>' +
         '<li>' + L('Warps: with ' + c('warps.per-warp-permission') + ' every warp needs ' + c('customtpa.warp.use.<name>') + '.','Варпы: при ' + c('warps.per-warp-permission') + ' каждый варп требует ' + c('customtpa.warp.use.<имя>') + '.') + '</li>' +
         '<li>' + L('Spawn: one point or one per world; optional teleport on first join and after death (only without a bed or respawn anchor).','Спавн: одна точка или по одной на мир; необязательная телепортация при первом входе и после смерти (только без кровати и якоря).') + '</li>' +
-        '<li>' + L('Data is saved in ' + c('homes.yml') + ', ' + c('warps.yml') + ' and ' + c('spawn.yml') + ' with a ' + c('.bak') + ' copy. On Folia the safe teleport check is skipped for these teleports.','Данные сохраняются в ' + c('homes.yml') + ', ' + c('warps.yml') + ' и ' + c('spawn.yml') + ' с копией ' + c('.bak') + '. На Folia проверка безопасного телепорта для них пропускается.') + '</li></ul>' +
+        '<li>' + L('Data is saved in ' + c('homes.yml') + ', ' + c('warps.yml') + ' and ' + c('spawn.yml') + ' with a ' + c('.bak') + ' copy. On Folia the safe teleport check is skipped for these teleports.','Данные сохраняются в ' + c('homes.yml') + ', ' + c('warps.yml') + ' и ' + c('spawn.yml') + ' с копией ' + c('.bak') + '. На Folia проверка безопасного телепорта для них пропускается.') + ' ' + L('This is the default, see <a href="#/databases">Databases</a>.','Это вариант по умолчанию, см. <a href="#/databases">Базы данных</a>.') + '</li></ul>' +
         '<h2>' + L('Winter theme','Зимняя тема') + '</h2>' +
         '<p>' + L(c('theme: winter') + ' adds a snowflake to every plugin message, an icy menu frame with a gradient title and snow particles. ' + c('classic') + ' keeps the plain look, ' + c('auto') + ' uses the winter look only from December to February.',
                   c('theme: winter') + ' добавляет снежинку к каждому сообщению плагина, ледяную рамку меню с градиентным заголовком и снежные частицы. ' + c('classic') + ' оставляет прежний вид, ' + c('auto') + ' включает зиму только с декабря по февраль.') + '</p>' +
@@ -841,6 +842,14 @@ var CONFIG_ROWS = [
     ['spawn.per-world','false','One spawn point for every world','Своя точка спавна для каждого мира'],
     ['spawn.teleport-on-first-join','false','Teleport new players to spawn','Телепортировать новых игроков на спавн'],
     ['spawn.teleport-on-respawn','false','Respawn at spawn when there is no bed or anchor','Возрождать на спавне, если нет кровати или якоря'],
+    ['storage.type','yaml','yaml, sqlite, h2, mysql or postgresql (restart needed)','yaml, sqlite, h2, mysql или postgresql (нужен перезапуск)'],
+    ['storage.host','localhost','Database server address','Адрес сервера базы данных'],
+    ['storage.port','3306','3306 for MySQL, 5432 for PostgreSQL','3306 для MySQL, 5432 для PostgreSQL'],
+    ['storage.database','customtpa','Database name, it must already exist','Имя базы, она должна уже существовать'],
+    ['storage.username','root','Database user','Пользователь базы'],
+    ['storage.password','""','Database password','Пароль базы'],
+    ['storage.table-prefix','customtpa_','Prefix of the plugin table','Префикс таблицы плагина'],
+    ['storage.parameters','""','Extra JDBC options','Дополнительные параметры JDBC'],
     ['lang-overwrite-on-update','false','Replace bundled language files on update (.bak is kept)','Заменять встроенные языковые файлы при обновлении (.bak сохраняется)'],
     ['commands.<name>.description','—','Text shown in /help','Текст в /help'],
     ['commands.<name>.usage','—','Usage line shown in /help','Строка использования в /help']
@@ -875,6 +884,7 @@ page('messages','config','🎨','Messages and colours','Сообщения и ц
         note('note', L('Safe by design','Безопасно по умолчанию'), '<p>' + L('Values taken from other players (names, PlaceholderAPI values) are inserted as plain text, so MiniMessage tags inside them are never executed. Legacy colour codes in such values, for example in a LuckPerms prefix, still work. Placeholders that cannot be resolved are hidden and reported once in the console.',
             'Значения, полученные от других игроков (ники, значения PlaceholderAPI), вставляются как обычный текст, поэтому теги MiniMessage внутри них не выполняются. Классические цветовые коды в таких значениях, например в префиксе LuckPerms, продолжают работать. Плейсхолдеры, которые не удалось вычислить, скрываются, а в консоль выводится одно предупреждение.') + '</p>') +
         note('warn', L('Chat shows %luckperms_prefix%?','В чате виден %luckperms_prefix%?'), '<p>' + L('Install the PlaceholderAPI expansion: ' + c('/papi ecloud download LuckPerms') + ', then ' + c('/papi reload') + '.','Установите расширение PlaceholderAPI: ' + c('/papi ecloud download LuckPerms') + ', затем ' + c('/papi reload') + '.') + '</p>') +
+        '<p>' + L('Some of the newest messages are not translated into every language yet and are shown in English.','Часть самых новых сообщений переведена ещё не на все языки и показывается на английском.') + '</p>' +
         '<h2>' + L('When the plugin is updated','При обновлении плагина') + '</h2>' +
         '<p>' + L('Your edits are kept. New keys are added to existing files, and if a key is missing in a language the English text is used.','Ваши правки сохраняются. Новые ключи добавляются в существующие файлы, а если ключа нет в языке, используется английский текст.') + '</p>';
 });
@@ -929,6 +939,26 @@ page('cmddesc','config','🏷️','Command descriptions','Описания ко�
         '<li>' + L('Aliases are fixed and cannot be changed in config.yml.','Алиасы заданы жёстко и не меняются в config.yml.') + '</li></ul>' +
         note('warn', L('When changes appear','Когда изменения вступают в силу'), '<p>' + L('Texts are applied when the server starts. After ' + c('/customtpa reload') + ' they show up in ' + c('/help') + ' only after the next restart. Descriptions are the same for every player.','Тексты применяются при запуске сервера. После ' + c('/customtpa reload') + ' они появятся в ' + c('/help') + ' только после следующего перезапуска. Описания одинаковы для всех игроков.') + '</p>') +
         '<p>' + L('Existing ' + c('config.yml') + ' files do not get the new section automatically — copy the ' + c('commands') + ' block from the default config of the new version.','В существующих файлах ' + c('config.yml') + ' новый раздел сам не появляется — скопируйте блок ' + c('commands') + ' из конфига по умолчанию новой версии.') + '</p>';
+});
+
+page('databases','config','🗄️','Databases','Базы данных', function(){
+    return '<p class="lead">' + L('Since 3.1.0 player data can be kept in SQLite, H2, MySQL or PostgreSQL. YAML files stay the default.','С версии 3.1.0 данные игроков можно хранить в SQLite, H2, MySQL или PostgreSQL. По умолчанию остаются файлы YAML.') + '</p>' +
+        '<h2>' + L('Setup','Настройка') + '</h2>' +
+        '<p>' + L('Edit the ' + c('storage') + ' section of ' + c('config.yml') + ' and restart the server. An older config has no such section, so add it yourself.','Измените секцию ' + c('storage') + ' в ' + c('config.yml') + ' и перезапустите сервер. В старом конфиге этой секции нет, добавьте её сами.') + '</p>' +
+        pre('storage:\n  type: mysql\n  host: localhost\n  port: 3306\n  database: customtpa\n  username: root\n  password: ""\n  table-prefix: customtpa_\n  parameters: ""') +
+        table([L('Type','Тип'), L('What you need','Что нужно')], [
+            [c('yaml'), L('Nothing, this is the default.','Ничего, это значение по умолчанию.')],
+            [c('sqlite') + ', ' + c('h2'), L('Nothing to install, the database is a file in the plugin folder.','Ничего устанавливать не нужно, база — это файл в папке плагина.')],
+            [c('mysql'), L('A running server and an existing database. Port 3306.','Запущенный сервер и созданная база. Порт 3306.')],
+            [c('postgresql'), L('A running server and an existing database. Port 5432.','Запущенный сервер и созданная база. Порт 5432.')]
+        ]) +
+        '<h2>' + L('Good to know','Что важно знать') + '</h2><ul>' +
+        '<li>' + L('Homes, warps, spawn, favorites, block lists, statistics and the list of known players are stored.','Хранятся дома, варпы, спавн, избранные, чёрные списки, статистика и список уже заходивших игроков.') + '</li>' +
+        '<li>' + L('Existing ' + c('.yml') + ' files are imported once into an empty database and renamed to ' + c('.yml.imported') + '.','Старые файлы ' + c('.yml') + ' один раз переносятся в пустую базу и переименовываются в ' + c('.yml.imported') + '.') + '</li>' +
+        '<li>' + L('If the database is unavailable at startup, the plugin disables itself so that no data gets lost.','Если база недоступна при запуске, плагин отключается, чтобы не потерять данные.') + '</li>' +
+        '<li>' + L('Data is saved every 5 minutes and on shutdown.','Данные сохраняются раз в 5 минут и при выключении.') + '</li>' +
+        '<li>' + L('The server downloads the H2 and PostgreSQL drivers on first start, so it needs internet access.','Драйверы H2 и PostgreSQL сервер скачивает при первом запуске, для этого нужен интернет.') + '</li></ul>' +
+        note('warn', L('No live sync','Без живой синхронизации'), L('Data is not synchronised between servers. Give each server its own ' + c('table-prefix') + '.','Данные не синхронизируются между серверами. Задайте каждому серверу свой ' + c('table-prefix') + '.'));
 });
 
 page('permissions','ref','🛡','Permissions','Права', function(){
