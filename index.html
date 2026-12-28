@@ -9,9 +9,10 @@
 <meta property="og:title" content="CustomTPA Wiki — Modern Teleport Requests">
 <meta property="og:description" content="Commands, permissions, configuration, languages and releases of CustomTPA. A plugin by MrKronick.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://i.ibb.co/0RpM2yYS/all-platforms.png">
+<meta property="og:image" content="https://customtpa.mrkronick.ru/banner.png">
 <title>CustomTPA Wiki — Modern Teleport Requests</title>
-<link rel="icon" href="https://i.ibb.co/JR9kvR91/Custom-TPA-2-1.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CustomTPA","applicationCategory":"GameApplication","operatingSystem":"Minecraft server (Paper, Purpur, Folia, Spigot, Bukkit)","license":"https://www.gnu.org/licenses/gpl-3.0.html","codeRepository":"https://github.com/MrKronick/CustomTPA","author":{"@type":"Person","name":"MrKronick","url":"https://github.com/MrKronick"}}
 </script>
@@ -405,7 +406,7 @@ details .d-body{padding:4px 18px 14px}
 <div class="bg-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <div id="page-loader">
-    <img class="loader-logo" src="https://i.ibb.co/0RpM2yYS/all-platforms.png" alt="CustomTPA">
+    <img class="loader-logo" src="banner.png" onerror="this.onerror=null;this.src='https://i.ibb.co/0RpM2yYS/all-platforms.png'" alt="CustomTPA">
     <div class="loader-spinner"></div>
     <div class="loader-text" id="loaderText">Loading...</div>
 </div>
@@ -413,7 +414,7 @@ details .d-body{padding:4px 18px 14px}
 <header class="topbar">
     <button class="ctrl-btn menu-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
     <a class="brand" href="#/home">
-        <img src="https://i.ibb.co/JR9kvR91/Custom-TPA-2-1.png" alt="">
+        <img src="favicon.png" onerror="this.onerror=null;this.src='https://i.ibb.co/JR9kvR91/Custom-TPA-2-1.png'" alt="">
         <span><span class="brand-name">CustomTPA</span><span class="brand-by" id="brandBy"></span></span>
     </a>
     <div class="search">
@@ -449,6 +450,7 @@ var URLS = {
     issues: 'https://github.com/' + REPO + '/issues',
     modrinth: 'https://modrinth.com/plugin/customtpa',
     spigot: 'https://www.spigotmc.org/resources/customtpa.136316/',
+    hangar: 'https://hangar.papermc.io/MrKronick/CustomTPA',
     bstats: 'https://bstats.org/plugin/bukkit/CustomTPA/32220'
 };
 var CACHE_KEY = 'customtpa-wiki-releases-v1';
@@ -457,7 +459,7 @@ var CACHE_MS = 30 * 60 * 1000;
 var state = {
     lang: 'en', theme: 'dark', page: 'home',
     releases: null, releasesError: false, releasesLoading: true,
-    modrinthDownloads: null
+    modrinthDownloads: null, spigotDownloads: null, hangarDownloads: null
 };
 
 function L(en, ru){ return state.lang === 'ru' ? ru : en; }
@@ -585,19 +587,25 @@ function downloadCard(){
         '<div class="btn-row">' +
         '<a class="btn btn-modrinth" href="' + URLS.modrinth + '" target="_blank" rel="noopener">Modrinth</a>' +
         '<a class="btn btn-spigot" href="' + URLS.spigot + '" target="_blank" rel="noopener">SpigotMC</a>' +
+        '<a class="btn btn-ghost" href="' + URLS.hangar + '" target="_blank" rel="noopener">Hangar</a>' +
         '<a class="btn btn-github" href="' + URLS.github + '" target="_blank" rel="noopener">GitHub</a></div></div>';
 }
 function statsRow(){
-    var gh = totalGithubDownloads();
-    var mr = state.modrinthDownloads;
-    var total = (gh == null && mr == null) ? null : (gh || 0) + (mr || 0);
+    var sources = [
+        ['GitHub', totalGithubDownloads()],
+        ['Modrinth', state.modrinthDownloads],
+        ['SpigotMC', state.spigotDownloads],
+        ['Hangar', state.hangarDownloads]
+    ];
+    var known = sources.filter(function(x){ return x[1] != null; });
+    var total = known.length ? known.reduce(function(sum, x){ return sum + x[1]; }, 0) : null;
     function box(v, label){ return '<div class="stat"><div class="stat-value">' + fmtNum(v) + '</div><div class="stat-label">' + label + '</div></div>'; }
-    return '<div class="stats">' + box(gh, 'GitHub') + box(mr, 'Modrinth') + box(total, L('Total','Всего')) + '</div>';
+    return '<div class="stats">' + sources.map(function(x){ return box(x[1], x[0]); }).join('') + box(total, L('Total','Всего')) + '</div>';
 }
 
 page('home','start','🏠','Home','Главная', function(){
     return '<div class="hero">' +
-        '<a class="hero-chip" href="#/author"><img src="https://github.com/MrKronick.png?size=64" alt="" onerror="this.style.display=\'none\'">' + L('A plugin by','Плагин от') + ' <b>' + AUTHOR + '</b></a>' +
+        '<a class="hero-chip" href="#/author"><img src="avatar.png" alt="" onerror="this.onerror=null;this.src=\'https://github.com/MrKronick.png?size=64\'">' + L('A plugin by','Плагин от') + ' <b>' + AUTHOR + '</b></a>' +
         '<h1>CustomTPA</h1>' +
         '<p class="lead">' + L(
             'Modern teleport requests for Paper, Purpur, Folia, Spigot and Bukkit. One JAR, 75 languages, a winter theme with a teleport ritual, a clean GUI, chat buttons, Vault economy and full MiniMessage support. Written and maintained by ' + AUTHOR + '.',
@@ -850,6 +858,7 @@ var CONFIG_ROWS = [
     ['storage.password','""','Database password','Пароль базы'],
     ['storage.table-prefix','customtpa_','Prefix of the plugin table','Префикс таблицы плагина'],
     ['storage.parameters','""','Extra JDBC options','Дополнительные параметры JDBC'],
+    ['force-language','""','One language for everyone, empty = client language','Один язык для всех, пусто = язык клиента'],
     ['lang-overwrite-on-update','false','Replace bundled language files on update (.bak is kept)','Заменять встроенные языковые файлы при обновлении (.bak сохраняется)'],
     ['commands.<name>.description','—','Text shown in /help','Текст в /help'],
     ['commands.<name>.usage','—','Usage line shown in /help','Строка использования в /help']
@@ -890,7 +899,8 @@ page('messages','config','🎨','Messages and colours','Сообщения и ц
 });
 
 page('languages','config','🌍','Languages','Языки', function(){
-    return '<p class="lead">' + L('CustomTPA speaks 75 languages and picks the right one from the client language of every player.','CustomTPA поддерживает 75 языков и выбирает нужный по языку клиента каждого игрока.') + '</p>' +
+    return '<img src="languages.png" alt="' + L('CustomTPA languages','Языки CustomTPA') + '" loading="lazy" style="display:block;width:100%;max-width:720px;margin:0 auto 22px;border-radius:16px" onerror="this.style.display=\'none\'">' +
+        '<p class="lead">' + L('CustomTPA speaks 75 languages and picks the right one from the client language of every player.','CustomTPA поддерживает 75 языков и выбирает нужный по языку клиента каждого игрока.') + '</p>' +
         '<div class="lang-grid">' + LANGUAGES.map(function(l){ return '<span class="lang-item' + (l[2] ? ' new' : '') + '">' + l[0] + ' ' + esc(l[1]) + '</span>'; }).join('') + '</div>' +
         '<h2>' + L('Add your own language','Добавить свой язык') + '</h2><ol>' +
         '<li>' + L('Copy ' + c('messages.yml') + ' (English) in the ' + c('lang') + ' folder.','Скопируйте ' + c('messages.yml') + ' (английский) в папке ' + c('lang') + '.') + '</li>' +
@@ -1087,7 +1097,7 @@ page('faq','project','❓','FAQ','Вопросы и ответы', function(){
 });
 
 page('author','project','👤','About the author','Об авторе', function(){
-    return '<div class="author-card"><img src="https://github.com/MrKronick.png?size=240" alt="' + AUTHOR + '" onerror="this.style.display=\'none\'">' +
+    return '<div class="author-card"><img src="avatar.png" alt="' + AUTHOR + '" onerror="this.onerror=null;this.src=\'https://github.com/MrKronick.png?size=240\'">' +
         '<div><h2>' + AUTHOR + '</h2>' +
         '<p><b>' + L('Author and maintainer of CustomTPA','Автор и разработчик CustomTPA') + '</b></p>' +
         '<p>' + L('This plugin and this wiki are created and maintained by ' + AUTHOR + '.','Этот плагин и эта вики созданы и поддерживаются ' + AUTHOR + '.') + '</p>' +
@@ -1180,13 +1190,19 @@ function loadReleases(){
         refreshDynamic();
     });
 }
-function loadModrinth(){
-    fetch('https://api.modrinth.com/v2/project/customtpa').then(function(r){
+function loadCounter(url, key, pick){
+    fetch(url).then(function(r){
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
-    }).then(function(p){
-        if (typeof p.downloads === 'number'){ state.modrinthDownloads = p.downloads; refreshDynamic(); }
+    }).then(function(data){
+        var value = pick(data);
+        if (typeof value === 'number'){ state[key] = value; refreshDynamic(); }
     }).catch(function(){});
+}
+function loadDownloads(){
+    loadCounter('https://api.modrinth.com/v2/project/customtpa', 'modrinthDownloads', function(p){ return p.downloads; });
+    loadCounter('https://api.spiget.org/v2/resources/136316', 'spigotDownloads', function(p){ return p.downloads; });
+    loadCounter('https://hangar.papermc.io/api/v1/projects/CustomTPA', 'hangarDownloads', function(p){ return p.stats && p.stats.downloads; });
 }
 function refreshDynamic(){
     if (state.page === 'releases'){ renderPage(true); return; }
@@ -1330,7 +1346,7 @@ function init(){
     renderChrome();
     route();
     loadReleases();
-    loadModrinth();
+    loadDownloads();
 
     window.addEventListener('hashchange', route);
     document.getElementById('langToggle').addEventListener('click', function(){ setLang(state.lang === 'en' ? 'ru' : 'en'); });
