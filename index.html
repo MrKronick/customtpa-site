@@ -272,6 +272,12 @@ td code{white-space:nowrap}
 .btn-modrinth:hover{box-shadow:0 12px 34px rgba(27,217,106,.4)}
 .btn-spigot{background:linear-gradient(135deg,#f08a24,#c25a0c)}
 .btn-spigot:hover{box-shadow:0 12px 34px rgba(219,106,27,.4)}
+.btn-spigotru{background:linear-gradient(135deg,#e8a51c,#b8740a)}
+.btn-spigotru:hover{box-shadow:0 12px 34px #e8a51c66}
+.btn-curseforge{background:linear-gradient(135deg,#f16436,#c2461f)}
+.btn-curseforge:hover{box-shadow:0 12px 34px #f1643666}
+.btn-hangar{background:linear-gradient(135deg,#3b82f6,#1d4ed8)}
+.btn-hangar:hover{box-shadow:0 12px 34px #3b82f666}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
 
 .dl-card{
@@ -451,6 +457,8 @@ var URLS = {
     modrinth: 'https://modrinth.com/plugin/customtpa',
     spigot: 'https://www.spigotmc.org/resources/customtpa.136316/',
     hangar: 'https://hangar.papermc.io/MrKronick/CustomTPA',
+    curseforge: 'https://www.curseforge.com/minecraft/bukkit-plugins/customtpa',
+    spigotru: 'https://spigotmc.ru/resources/customtpa.6335/',
     bstats: 'https://bstats.org/plugin/bukkit/CustomTPA/32220'
 };
 var CACHE_KEY = 'customtpa-wiki-releases-v1';
@@ -459,7 +467,7 @@ var CACHE_MS = 30 * 60 * 1000;
 var state = {
     lang: 'en', theme: 'dark', page: 'home',
     releases: null, releasesError: false, releasesLoading: true,
-    modrinthDownloads: null, spigotDownloads: null, hangarDownloads: null
+    modrinthDownloads: null, spigotDownloads: null, hangarDownloads: null, spigotruDownloads: 1, curseforgeDownloads: null
 };
 
 function L(en, ru){ return state.lang === 'ru' ? ru : en; }
@@ -587,7 +595,9 @@ function downloadCard(){
         '<div class="btn-row">' +
         '<a class="btn btn-modrinth" href="' + URLS.modrinth + '" target="_blank" rel="noopener">Modrinth</a>' +
         '<a class="btn btn-spigot" href="' + URLS.spigot + '" target="_blank" rel="noopener">SpigotMC</a>' +
-        '<a class="btn btn-ghost" href="' + URLS.hangar + '" target="_blank" rel="noopener">Hangar</a>' +
+        '<a class="btn btn-spigotru" href="' + URLS.spigotru + '" target="_blank" rel="noopener">SpigotMC.RU</a>' +
+        '<a class="btn btn-curseforge" href="' + URLS.curseforge + '" target="_blank" rel="noopener">CurseForge</a>' +
+        '<a class="btn btn-hangar" href="' + URLS.hangar + '" target="_blank" rel="noopener">Hangar</a>' +
         '<a class="btn btn-github" href="' + URLS.github + '" target="_blank" rel="noopener">GitHub</a></div></div>';
 }
 function statsRow(){
@@ -595,7 +605,9 @@ function statsRow(){
         ['GitHub', totalGithubDownloads()],
         ['Modrinth', state.modrinthDownloads],
         ['SpigotMC', state.spigotDownloads],
-        ['Hangar', state.hangarDownloads]
+        ['CurseForge', state.curseforgeDownloads],
+        ['Hangar', state.hangarDownloads],
+        ['SpigotMC.RU', state.spigotruDownloads]
     ];
     var known = sources.filter(function(x){ return x[1] != null; });
     var total = known.length ? known.reduce(function(sum, x){ return sum + x[1]; }, 0) : null;
@@ -1200,6 +1212,7 @@ function loadCounter(url, key, pick){
     }).catch(function(){});
 }
 function loadDownloads(){
+    loadCounter('https://api.cfwidget.com/minecraft/bukkit-plugins/customtpa', 'curseforgeDownloads', function(p){ return p.downloads && p.downloads.total; });
     loadCounter('https://api.modrinth.com/v2/project/customtpa', 'modrinthDownloads', function(p){ return p.downloads; });
     loadCounter('https://api.spiget.org/v2/resources/136316', 'spigotDownloads', function(p){ return p.downloads; });
     loadCounter('https://hangar.papermc.io/api/v1/projects/CustomTPA', 'hangarDownloads', function(p){ return p.stats && p.stats.downloads; });
