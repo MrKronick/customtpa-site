@@ -1223,6 +1223,12 @@ function loadReleases(){
         refreshDynamic();
     });
 }
+function parseCount(text){
+    var match = /^([0-9]+(?:\.[0-9]+)?)\s*([kM]?)$/.exec(String(text || '').trim());
+    if (!match) return null;
+    var scale = match[2] === 'M' ? 1000000 : match[2] === 'k' ? 1000 : 1;
+    return Math.round(parseFloat(match[1]) * scale);
+}
 function loadCounter(url, key, pick){
     fetch(url).then(function(r){
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1233,7 +1239,8 @@ function loadCounter(url, key, pick){
     }).catch(function(){});
 }
 function loadDownloads(){
-    loadCounter('https://api.cfwidget.com/minecraft/bukkit-plugins/customtpa', 'curseforgeDownloads', function(p){ return p.downloads && p.downloads.total; });
+    loadCounter('https://img.shields.io/curseforge/dt/1898515.json', 'curseforgeDownloads', function(p){ return parseCount(p.message || p.value); });
+    loadCounter('https://api.cfwidget.com/1898515', 'curseforgeDownloads', function(p){ return p.downloads && p.downloads.total; });
     loadCounter('https://api.modrinth.com/v2/project/customtpa', 'modrinthDownloads', function(p){ return p.downloads; });
     loadCounter('https://api.spiget.org/v2/resources/136316', 'spigotDownloads', function(p){ return Math.max(p.downloads || 0, state.spigotDownloads || 0); });
     loadCounter('https://hangar.papermc.io/api/v1/projects/CustomTPA', 'hangarDownloads', function(p){ return p.stats && p.stats.downloads; });
